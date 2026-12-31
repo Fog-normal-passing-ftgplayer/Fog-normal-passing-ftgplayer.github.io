@@ -62,9 +62,9 @@ python3 -m http.server 8000
 
 ## 素材来源
 
-- `assets/projects/neon/*`：取自 `Neon-hyprland-theme` 仓库的 `screenshots/`
-- `assets/projects/roadrush/*`：取自 `Roadrush-30th-Linux-launcher` 仓库的 `docs/screenshot.png` 与 `assets/roadrush.svg`
-- `assets/projects/{st7789,wireless-edition}/cover.svg`、`assets/projects/roadrush/cover.svg`、`assets/brand/fog.svg`：本站绘制的封面与标记
+- `assets/projects/neon/*.webp`：真机截取的 1920×1080 桌面截图（`desktop` / `nowplaying` / `control-center` / `terminal`），PNG 原图转 WebP quality 88
+- `assets/projects/roadrush/gameplay.png`：游戏内 1920×1080 截图（兼作卡片封面，原样保留画面里的 HUD 文字）；`launcher.png` 取自 `Roadrush-30th-Linux-launcher` 仓库的 `docs/screenshot.png`
+- `assets/projects/{st7789,wireless-edition}/cover.svg`、`assets/brand/fog.svg`：本站绘制的封面与标记
 
 ## 许可
 
