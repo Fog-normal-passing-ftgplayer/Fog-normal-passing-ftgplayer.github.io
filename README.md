@@ -22,7 +22,8 @@ posts/
 about.html                    关于
 data/projects.js              全站项目数据（唯一来源）
 js/projects.js                渲染项目卡片 / 筛选 / 首页清单
-js/site.js                    灯箱 + 图片缺失兜底
+js/site.js                    灯箱 + 图片缺失兜底 + 背景轮换
+js/downloads.js               详情页「下载源码」卡片（GitHub 归档 + 国内加速通道）
 js/gp-combine.js              GP-Combine 图鉴的渲染与分辨率切换
 css/site.css                  全站公共样式
 css/gp-combine.css            GP-Combine 图鉴专用样式
@@ -43,6 +44,20 @@ python3 -m http.server 8000
 3. 首页「所有项目」、`projects.html` 的卡片与筛选会自动带上它；首页「全部 N 个」这类静态数字顺手改一下。
 
 分类标签在 `data/projects.js` 的 `PROJECT_CATS` 里；`status: "archived"` 会显示成灰色的「已归档」徽章。
+
+## 下载源码与加速通道
+
+每个项目详情页顶部有一块「下载源码」卡片（`<div data-download="项目 id"></div>` 占位，由 `js/downloads.js` 按 `data/projects.js` 渲染），三条链接：
+
+- 主按钮 **国内加速下载**：`GH_PROXIES[0].prefix` + GitHub 官方归档地址
+- 备用线路 `GH_PROXIES[1]` 及之后各条
+- **GitHub 原地址**：不带加速的官方归档，海外或加速挂了时用
+
+原始地址由项目里的 `repo` + `source` 拼出：`source.type` 为 `tag` 时取 `/archive/refs/tags/<ref>.zip`，为 `branch` 时取 `/archive/refs/heads/<ref>.zip`；`source.size` 只是展示用的小字提示。
+
+想换加速通道，只改 `data/projects.js` 顶部的 `GH_PROXIES` 数组（顺序即按钮顺序，第一项是主按钮，`action` 是按钮文字）；想升级某项目的下载版本，改那条 `source.ref` / `type` 即可，不用碰 HTML。
+
+> 注意：加速站点都是第三方公益镜像，随时可能失效或变慢。页面上始终保留 GitHub 原地址兜底；如果主通道长期不可用，换一个前缀即可。
 
 ## 加一篇文章
 

@@ -1,6 +1,13 @@
 /* 全站项目数据 —— 唯一来源。
    加一个新项目：在这里补一条，再复制一个详情页模板即可，卡片/筛选/首页清单会自动带上。 */
 
+/* GitHub 下载加速通道：最终下载地址 = prefix + GitHub 官方归档地址。
+   第一条是主按钮（国内加速），其余显示为备用线路；换通道只改这个数组。 */
+window.GH_PROXIES = [
+  { name: "gh-proxy.com", prefix: "https://gh-proxy.com/", action: "国内加速下载" },
+  { name: "ghproxy.net", prefix: "https://ghproxy.net/" }
+];
+
 window.PROJECTS = [
   {
     id: "gp-combine",
@@ -14,6 +21,7 @@ window.PROJECTS = [
     updated: "2026-12-30",
     href: "projects/gp-combine.html",
     repo: "https://github.com/Fog-normal-passing-ftgplayer/GP-combine",
+    source: { type: "tag", ref: "v0.1.5", label: "v0.1.5", size: "约 108 MB" },   // 详情页「下载源码」用的归档：tag 或 branch
     cover: "assets/240/anim/wallpaper.webp",
     coverClass: "pixel",
     coverAlt: "GP-Combine 主界面：动态壁纸背景上的按键布局",
@@ -33,6 +41,7 @@ window.PROJECTS = [
     updated: "2026-12-30",
     href: "projects/neon-hyprland.html",
     repo: "https://github.com/Fog-normal-passing-ftgplayer/Neon-hyprland-theme",
+    source: { type: "branch", ref: "main", label: "main 分支", size: "约 1.2 MB" },
     cover: "assets/projects/neon/nowplaying.webp",
     coverClass: "",
     coverAlt: "NEON 桌面：像素夜城壁纸、顶部状态栏与媒体面板",
@@ -52,6 +61,7 @@ window.PROJECTS = [
     updated: "2026-12-15",
     href: "projects/roadrush-launcher.html",
     repo: "https://github.com/Fog-normal-passing-ftgplayer/Roadrush-30th-Linux-launcher",
+    source: { type: "branch", ref: "main", label: "main 分支", size: "约 180 KB" },
     cover: "assets/projects/roadrush/cover.webp",
     coverClass: "",
     coverAlt: "Road Rash 30 周年版 Linux 启动器封面：游戏画面配标题文字",
@@ -71,6 +81,7 @@ window.PROJECTS = [
     updated: "2026-05-11",
     href: "projects/st7789.html",
     repo: "https://github.com/Fog-normal-passing-ftgplayer/gp2040_cl_st7789versionfor_gp2040ce",
+    source: { type: "tag", ref: "GP2040-CL", label: "GP2040-CL", size: "约 85 MB" },
     cover: "assets/projects/st7789/cover.svg",
     coverClass: "",
     coverAlt: "ST7789 彩屏支持封面图",
@@ -90,6 +101,7 @@ window.PROJECTS = [
     updated: "2026-12-28",
     href: "projects/wireless-edition.html",
     repo: "https://github.com/Fog-normal-passing-ftgplayer/GP2040-wireless-edition-no-longer-supported",
+    source: { type: "tag", ref: "GP2040_wireless", label: "GP2040_wireless", size: "约 91 MB" },
     cover: "assets/projects/wireless-edition/cover.svg",
     coverClass: "",
     coverAlt: "GP2040 无线版封面图",
