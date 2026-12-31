@@ -56,7 +56,7 @@ python3 -m http.server 8000
     assets: [{ file: "GPfusion.0.1.5.uf2", size: "3.1 MB", role: "手柄本体", desc: "……" }]
   }
   ```
-  链接拼成 `<加速前缀><repo>/releases/download/<tag>/<file>`，每个附件给「加速下载」和「原地址」两个按钮，卡片右上角另有指向 Releases 页的入口。发新版本只改 `release` 这几行。
+  链接拼成 `<加速前缀><repo>/releases/download/<tag>/<file>`，每个附件给「加速下载」和「原地址」两个按钮，卡片右上角另有指向 Releases 页的入口。发新版本只改 `release` 这几行。其他分支的固件（如 Lite 版，来自另一个 Release tag）写在 `release.extraBranches` 数组里，字段同样是 `label / tag / name / date / assets`，会作为独立分组渲染在最新固件下面。
 - **下载源码**（`<div data-download="项目 id"></div>`）—— 每个项目详情页都有，三条链接：
 
 - 主按钮 **国内加速下载**：`GH_PROXIES[0].prefix` + GitHub 官方归档地址
@@ -103,5 +103,5 @@ python3 -m http.server 8000
 
 ## 许可
 
-- GP-Combine 固件以 **GPL-3.0** 发布；页面上只放截图与源码链接，不分发固件二进制。
+- GP-Combine 固件以 **GPL-3.0** 发布；页面上的 .uf2 与源码包都直接指向 GitHub Release / 归档，经加速通道转发，本站仓库不存放二进制文件。
 - 其余项目见各自仓库。

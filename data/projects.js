@@ -30,6 +30,17 @@ window.PROJECTS = [
         { file: "GPfusion.0.1.5.uf2", size: "3.1 MB", role: "手柄本体", desc: "GP-Fusion 正式版固件，刷进手柄里的 RP2040（Pico）" },
         { file: "GPreceiverPico0.1.5.uf2", size: "3.1 MB", role: "无线接收端 · Pico", desc: "用普通 Pico / 兼容板做无线接收器时刷这个" },
         { file: "GPReceiverZero0.1.5.uf2", size: "3.1 MB", role: "无线接收端 · RP2040-Zero", desc: "用 RP2040-Zero 小板做无线接收器时刷这个" }
+      ],
+      extraBranches: [   // 其他分支的固件（与最新版分属不同 Release，单独一组展示）：字段同 release，label 是分组标题
+        {
+          label: "Lite 分支 · 单 Pico + 128×64 单色屏",
+          tag: "v0.1.2b",
+          name: "v0.1.2b + Lite v0.1.1b",
+          date: "2026-10-13",
+          assets: [
+            { file: "GP-Combine_0.1.2b_GPFusionLite.uf2", size: "2.4 MB", role: "Lite 分支固件", desc: "单 Pico + 128×64 单色 I2C 屏的 Lite 版固件，取自 v0.1.2b Release（该 Release 标题里 Lite 版本号写作 v0.1.1b）" }
+          ]
+        }
       ]
     },
     cover: "assets/240/anim/wallpaper.webp",
