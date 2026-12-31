@@ -66,6 +66,7 @@ python3 -m http.server 8000
 - `assets/projects/roadrush/cover.webp`：卡片封面，游戏内截图做底图 + 标题文字叠层（1920×1080，用无头浏览器按 HTML 渲染后转 WebP，画面底部的中文 HUD 保持原样不被遮挡）
 - `assets/projects/roadrush/gameplay.png`：游戏内 1920×1080 原始截图，详情页图库用、灯箱可看原图；`launcher.png` 取自 `Roadrush-30th-Linux-launcher` 仓库的 `docs/screenshot.png`
 - `assets/projects/{st7789,wireless-edition}/cover.svg`、`assets/brand/fog.svg`：本站绘制的封面与标记
+- `assets/bg/kula-*.webp`（5 张）：页面轮换背景的原图，转 WebP quality 84；路径与切换逻辑在 `js/site.js` 末尾（`FILES` 数组、`INTERVAL` 停留时长，默认 8 秒交叉淡入 1.8 秒），遮罩浓淡在 `css/site.css` 的 `.bg-veil`。`prefers-reduced-motion` 下不自动轮换，右下角小胶囊可手动切换
 
 ## 许可
 
