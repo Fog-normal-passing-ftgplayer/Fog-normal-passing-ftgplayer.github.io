@@ -16,6 +16,7 @@ projects/
   st7789.html                 GP2040-CE ST7789 彩屏支持（已归档）
   wireless-edition.html       GP2040 无线版（已归档）
   midnight-beast.html         Midnight Beast（自制游戏，入口在首页「Fog的游戏栏目」）
+  midnight-beast.html         Midnight Beast（自制游戏，入口在首页「Fog的游戏栏目」）
 posts.html                    文章列表
 posts/
   hello.html                  开张：Fog的杂物间
@@ -27,10 +28,15 @@ js/site.js                    灯箱 + 图片缺失兜底 + 背景轮换
 js/downloads.js               详情页「最新固件」「下载源码」卡片（GitHub Release / 归档 + 国内加速通道）
 js/gp-combine.js              GP-Combine 界面图鉴的渲染与分辨率切换
 games/midnight-beast/         Midnight Beast 静态构建产物（Phaser 3，原样从游点灵导出）
+games/midnight-beast/         Midnight Beast 静态构建产物（Phaser 3，原样从游点灵导出）
 css/site.css                  全站公共样式
 css/gp-combine.css            GP-Combine 界面图鉴专用样式（其余样式在 site.css）
 assets/                       截图、动画、封面与品牌标记
 ```
+
+## Fog的游戏栏目（可直接玩的游戏）
+
+首页 `#games` 区块由 `js/projects.js` 读取 `data/projects.js` 里带 `play` 字段的项目渲染成游戏卡片：封面链接、主按钮都直达 `play`（如 `games/midnight-beast/index.html`），「游戏介绍」进 `href` 详情页。游戏成品原样放在 `games/<id>/` 下即可，纯静态、相对路径，GitHub Pages 直接托管。
 
 ## Fog的游戏栏目（可直接玩的游戏）
 
