@@ -18,6 +18,9 @@
   function badgeCat(p) {
     return '<span class="badge cat">' + esc(p.catLabel) + "</span>";
   }
+  function badgePlayNote(p) {
+    return p.playNote ? '<span class="badge warn">' + esc(p.playNote) + "</span>" : "";
+  }
 
   /* ---------- 卡片 ---------- */
   function cardHTML(p) {
@@ -131,7 +134,7 @@
             '<span class="gcard-play">▶ 开始游玩</span>' +
           "</a>" +
           '<div class="gcard-body">' +
-            '<div class="tags">' + badgeCat(p) + badgeStatus(p) + "</div>" +
+            '<div class="tags">' + badgeCat(p) + badgeStatus(p) + badgePlayNote(p) + "</div>" +
             "<h3>" + esc(p.name) + "</h3>" +
             (p.intro ? '<p class="gcard-intro">' + esc(p.intro) + "</p>" : "") +
             '<p class="gcard-desc">' + esc(p.desc) + "</p>" +

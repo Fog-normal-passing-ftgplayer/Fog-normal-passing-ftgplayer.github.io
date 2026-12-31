@@ -138,6 +138,13 @@ figure{margin:0}
 .badge.archived{color:#6b7280;background:#f1f2f4;border-color:#dfe2e8}
 .badge.cat{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
 .badge.plain{color:var(--ink-3);background:var(--panel)}
+.badge.warn{color:var(--warn-ink);background:var(--warn-bg);border-color:var(--warn-line)}
+
+/* 详情页「仅支持 PC」提示条 */
+.play-note{
+  margin:14px 0 0;padding:10px 14px;border:1px solid var(--warn-line);background:var(--warn-bg);
+  color:var(--warn-ink);border-radius:10px;font-size:13.5px;line-height:1.65;max-width:720px;
+}
 
 /* ---------- 首页「Fog的游戏栏目」 ---------- */
 .gcard{
