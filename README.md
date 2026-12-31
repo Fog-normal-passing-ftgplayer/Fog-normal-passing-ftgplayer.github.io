@@ -63,7 +63,8 @@ python3 -m http.server 8000
 ## 素材来源
 
 - `assets/projects/neon/*.webp`：真机截取的 1920×1080 桌面截图（`desktop` / `nowplaying` / `control-center` / `terminal`），PNG 原图转 WebP quality 88
-- `assets/projects/roadrush/gameplay.png`：游戏内 1920×1080 截图（兼作卡片封面，原样保留画面里的 HUD 文字）；`launcher.png` 取自 `Roadrush-30th-Linux-launcher` 仓库的 `docs/screenshot.png`
+- `assets/projects/roadrush/cover.webp`：卡片封面，游戏内截图做底图 + 标题文字叠层（1920×1080，用无头浏览器按 HTML 渲染后转 WebP，画面底部的中文 HUD 保持原样不被遮挡）
+- `assets/projects/roadrush/gameplay.png`：游戏内 1920×1080 原始截图，详情页图库用、灯箱可看原图；`launcher.png` 取自 `Roadrush-30th-Linux-launcher` 仓库的 `docs/screenshot.png`
 - `assets/projects/{st7789,wireless-edition}/cover.svg`、`assets/brand/fog.svg`：本站绘制的封面与标记
 
 ## 许可

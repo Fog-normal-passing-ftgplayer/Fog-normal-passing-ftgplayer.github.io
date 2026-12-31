@@ -52,9 +52,9 @@ window.PROJECTS = [
     updated: "2026-12-15",
     href: "projects/roadrush-launcher.html",
     repo: "https://github.com/Fog-normal-passing-ftgplayer/Roadrush-30th-Linux-launcher",
-    cover: "assets/projects/roadrush/gameplay.png",
+    cover: "assets/projects/roadrush/cover.webp",
     coverClass: "",
-    coverAlt: "Road Rash 30 周年版游戏画面：公路竞速与中文 HUD",
+    coverAlt: "Road Rash 30 周年版 Linux 启动器封面：游戏画面配标题文字",
     featured: true,
     tagline: "让 Road Rash 30 周年版在 Linux 上跑起来，并把经典 MIDI 音乐救回来",
     desc: "GTK4 启动器（自动探测 Wine / Proton、音乐版本一键切换、虚拟桌面与软音源开关）＋ 一套把游戏里从没播放过的私有 MIDI 解出来、渲染回游戏槽位的工具链。"
