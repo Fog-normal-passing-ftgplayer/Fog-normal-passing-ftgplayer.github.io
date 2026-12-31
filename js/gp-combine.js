@@ -1,4 +1,5 @@
-/* GP-Combine 项目页：把两套截图渲染成图鉴（Fog的杂物间 → 项目 → GP-Combine）。
+/* GP-Combine 项目页的「界面图鉴」：按 SHOTS 配置把两套分辨率的截图渲染成图组，
+   并负责 240×135 / 170×320 切换与 ?res= 深链。灯箱、缺图提示和背景轮换由 site.js 提供。
    图片命名来自仿真器的巡演脚本（.sim/tours/*.tour），加图只要在下面的 SHOTS 里补一条。 */
 
 const SHOTS = {
@@ -75,7 +76,7 @@ function media(res, rel, caption, W, H, cls = "") {
   img.height = H;
   img.loading = "lazy";
   img.decoding = "async";
-  img.dataset.cap = caption || name || "";
+  img.dataset.cap = caption || "";
   fig.appendChild(img);
   if (caption) {
     const cap = document.createElement("figcaption");
@@ -83,7 +84,7 @@ function media(res, rel, caption, W, H, cls = "") {
     // 动画素材标个「动态」，一眼能看出来该盯哪儿
     if (rel.endsWith(".webp")) {
       const badge = document.createElement("span");
-      badge.className = "badge";
+      badge.className = "gif-tag";
       badge.textContent = "动态";
       cap.appendChild(badge);
     }
@@ -167,30 +168,6 @@ function render(res) {
   }
 }
 
-/* 灯箱 */
-function initLightbox() {
-  const lb = $("#lightbox");
-  const img = lb.querySelector("img");
-  document.addEventListener("click", e => {
-    const t = e.target;
-    if (t.tagName === "IMG" && !lb.contains(t)) {
-      img.src = t.src;
-      img.alt = t.alt || "";
-      lb.hidden = false;
-      document.body.style.overflow = "hidden";
-    } else if (t === lb || t === img) {
-      lb.hidden = true;
-      document.body.style.overflow = "";
-    }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && !lb.hidden) {
-      lb.hidden = true;
-      document.body.style.overflow = "";
-    }
-  });
-}
-
 /* 分辨率切换 */
 function initSwitch() {
   document.querySelectorAll(".switch button").forEach(b => {
@@ -198,21 +175,5 @@ function initSwitch() {
   });
 }
 
-/* 图片缺失时给出可见提示，别留破图 */
-function initFallback() {
-  document.addEventListener("error", e => {
-    const img = e.target;
-    if (img.tagName !== "IMG") return;
-    const fig = img.closest("figure");
-    if (!fig || fig.dataset.broken) return;
-    fig.dataset.broken = "1";
-    const cap = fig.querySelector("figcaption");
-    if (cap) cap.textContent += "（缺图）";
-    fig.style.opacity = ".35";
-  }, true);
-}
-
 initSwitch();
-initLightbox();
-initFallback();
 render(CUR);

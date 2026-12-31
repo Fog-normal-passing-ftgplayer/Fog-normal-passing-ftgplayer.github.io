@@ -22,6 +22,16 @@ window.PROJECTS = [
     href: "projects/gp-combine.html",
     repo: "https://github.com/Fog-normal-passing-ftgplayer/GP-combine",
     source: { type: "tag", ref: "v0.1.5", label: "v0.1.5", size: "约 108 MB" },   // 详情页「下载源码」用的归档：tag 或 branch
+    release: {   // 详情页「最新固件」卡片用的 GitHub Release 附件（下载链接 = 加速前缀 + repo + /releases/download/<tag>/<file>）
+      tag: "v0.1.5",
+      name: "V0.1.5 Sync update",
+      date: "2026-12-28",
+      assets: [
+        { file: "GPfusion.0.1.5.uf2", size: "3.1 MB", role: "手柄本体", desc: "GP-Fusion 正式版固件，刷进手柄里的 RP2040（Pico）" },
+        { file: "GPreceiverPico0.1.5.uf2", size: "3.1 MB", role: "无线接收端 · Pico", desc: "用普通 Pico / 兼容板做无线接收器时刷这个" },
+        { file: "GPReceiverZero0.1.5.uf2", size: "3.1 MB", role: "无线接收端 · RP2040-Zero", desc: "用 RP2040-Zero 小板做无线接收器时刷这个" }
+      ]
+    },
     cover: "assets/240/anim/wallpaper.webp",
     coverClass: "pixel",
     coverAlt: "GP-Combine 主界面：动态壁纸背景上的按键布局",

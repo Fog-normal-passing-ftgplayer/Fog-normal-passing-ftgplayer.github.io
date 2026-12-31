@@ -1,173 +1,64 @@
-/* GP-Combine 展示站 —— 纯白主题 */
-:root{
-  --bg:#ffffff;
-  --bg-soft:#fafbfc;
-  --panel:#f6f7f9;
-  --ink:#0d0f13;
-  --ink-2:#3d4552;
-  --ink-3:#8b93a1;
-  --line:#e7e9ee;
-  --line-strong:#d7dbe3;
-  --accent:#1f6feb;
-  --accent-soft:#eef4ff;
-  --mono:"JetBrains Mono","Cascadia Mono","SF Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
-  --sans:system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-}
+/* GP-Combine 页面专用：界面图鉴（分辨率切换 + 图组 + 像素渲染）。
+   导航、详情头、说明文档、下载卡、更新日志、页脚等通用样式都在 site.css 里。 */
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--ink-2);
-  font-family:var(--sans);font-size:16px;line-height:1.75;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-}
-
-/* 整页 logo 水印：固定在视口中央，滚动时不动，只在留白处透出淡影 */
-body::before{
-  content:"";
-  position:fixed; inset:0;
-  background-image:url("../assets/logo.webp");
-  background-repeat:repeat;
-  background-size:min(46vw, 580px) auto;
-  background-position:center center;
-  opacity:.045;
-  pointer-events:none;
-  z-index:0;
-}
-header.site, main, footer.site{position:relative; z-index:1}
-.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
-
-/* ---------- header ---------- */
-header.site{padding:72px 0 44px;border-bottom:1px solid var(--line)}
-.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-h1{
-  margin:0;font-family:var(--sans);font-size:clamp(34px,4.6vw,50px);
-  font-weight:800;letter-spacing:-.035em;line-height:1.05;color:var(--ink);
-}
-h1 .dot{color:var(--accent)}
-
-.repo{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:11px 18px;border-radius:999px;
-  background:var(--ink);color:#fff;text-decoration:none;
-  font-size:14px;font-weight:600;white-space:nowrap;
-  transition:background .16s,transform .16s;
-}
-.repo:hover{background:#000;transform:translateY(-1px)}
-.repo .arrow{font-size:13px;opacity:.7}
-
-.tagline{margin:18px 0 0;font-size:clamp(17px,2.1vw,20px);color:var(--ink)}
-.tagline em{font-style:normal;color:var(--accent)}
-.sub{margin:6px 0 0;color:var(--ink-3);font-size:14.5px}
-
-.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
-.switch{display:flex;gap:6px;padding:4px;background:var(--panel);border-radius:11px;
-        border:1px solid var(--line)}
-.switch button{
+/* 分辨率切换 */
+.gp-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.gp-controls .switch{display:flex;gap:6px;padding:4px;background:var(--panel);border-radius:11px;border:1px solid var(--line)}
+.gp-controls .switch button{
   font-family:var(--mono);font-size:13px;font-weight:500;
   padding:8px 16px;border-radius:8px;cursor:pointer;
-  background:transparent;color:var(--ink-3);
-  border:1px solid transparent;transition:.15s;
+  background:transparent;color:var(--ink-3);border:1px solid transparent;transition:.15s;
 }
-.switch button:hover{color:var(--ink)}
-.switch button.on{background:#fff;color:var(--ink);border-color:var(--line-strong);
-  box-shadow:0 1px 2px rgba(13,15,19,.06)}
-.hint{margin:0;color:var(--ink-3);font-size:12.5px;font-family:var(--mono)}
+.gp-controls .switch button:hover{color:var(--ink)}
+.gp-controls .switch button.on{
+  background:var(--surface);color:var(--ink);border-color:var(--line-strong);
+  box-shadow:0 1px 2px rgba(13,15,19,.06);
+}
+.gp-controls .hint{margin:0;color:#646c7a;font-size:12.5px;font-family:var(--mono)}
 
-/* ---------- 图片（像素画关键：最近邻，放大不糊）---------- */
-img{display:block;max-width:100%;height:auto;
-    image-rendering:pixelated;image-rendering:crisp-edges}
-figure{margin:0}
-figure.shot,figure.hero-frame{
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
-}
-figure.shot img,figure.hero-frame img{width:100%}
-figure figcaption{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 14px;font-family:var(--mono);font-size:12px;color:var(--ink-3);
-  border-top:1px solid var(--line);background:#fff;
+/* 主界面大图 */
+.gp-gallery .hero-frame{max-width:960px;margin:0 auto 10px}
+body[data-res="240"] .gp-gallery .hero-frame{max-width:760px}
+
+/* 图组 */
+.gp-gallery #pages{margin-top:30px}
+.gp-gallery .page{padding:28px 0;border-top:1px solid var(--line)}
+.gp-gallery .page:first-child{border-top:0;padding-top:0}
+.gp-gallery .page-head{display:flex;align-items:baseline;gap:11px;margin-bottom:16px}
+.gp-gallery .page-head .idx{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.06em;font-weight:600}
+.gp-gallery .page-head h3{margin:0;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+
+.gp-gallery .shots{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.gp-gallery .page-anim .shots{grid-template-columns:minmax(0,1fr)}
+.gp-gallery figure.shot{cursor:zoom-in;transition:transform .16s,border-color .16s,box-shadow .16s}
+.gp-gallery figure.shot:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.gp-gallery figure.shot img{image-rendering:pixelated}
+.gp-gallery .none{color:#646c7a;font-size:13.5px;font-family:var(--mono);display:flex;align-items:center;margin:0}
+
+/* 图注里的「动态」小标 */
+.gp-gallery .gif-tag{
+  flex:none;padding:1px 8px;border-radius:99px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;font-weight:600;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);
 }
 
-/* ---------- hero ---------- */
-#hero{padding:56px 0 8px}
-.hero-frame{margin-inline:auto;border-radius:14px;
-  box-shadow:0 18px 50px -28px rgba(13,15,19,.28)}
-body[data-res="240"] .hero-frame{max-width:760px}
-body[data-res="320"] .hero-frame{max-width:960px}
-.cap{text-align:center;color:var(--ink-3);font-size:13px;margin:18px 0 0;font-family:var(--mono)}
-
-/* ---------- section ---------- */
-section.wrap{padding:64px 0}
-h2{
-  font-family:var(--sans);font-size:clamp(21px,2.4vw,27px);font-weight:700;
-  letter-spacing:-.02em;color:var(--ink);margin:0 0 12px;
-  display:flex;align-items:baseline;gap:12px;
-  border-bottom:1px solid var(--line);padding-bottom:16px;
-}
-h2 .num{font-family:var(--mono);color:var(--ink-3);font-size:13px;
-        font-weight:500;letter-spacing:.08em}
-.lead{color:var(--ink-2);font-size:15px;margin:0 0 36px;max-width:72ch}
-kbd{
-  font-family:var(--mono);font-size:12px;padding:2px 7px;border-radius:5px;
+/* 图鉴脚注（键盘提示） */
+.gp-foot-note{margin:22px 0 0;font-family:var(--mono);font-size:12.5px;line-height:1.85;color:#646c7a}
+.gp-foot-note kbd{
+  font-family:var(--mono);font-size:11.5px;padding:1px 6px;border-radius:5px;
   background:var(--panel);border:1px solid var(--line-strong);color:var(--ink);
   box-shadow:0 1px 0 var(--line-strong);
 }
 
-/* ---------- 每一页 ---------- */
-.page{padding:34px 0;border-top:1px solid var(--line)}
-.page:first-child{border-top:0;padding-top:0}
-.page-head{display:flex;align-items:baseline;gap:11px;margin-bottom:18px}
-.page-head .idx{font-family:var(--mono);color:var(--accent);font-size:13px;
-                letter-spacing:.06em;font-weight:600}
-.page-head h3{margin:0;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+/* 灯箱里的像素图保持像素感 */
+#lightbox img{image-rendering:pixelated}
 
-.shots{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
-figure.shot{cursor:zoom-in;transition:transform .16s,box-shadow .16s,border-color .16s}
-figure.shot:hover{transform:translateY(-2px);border-color:var(--line-strong);
-  box-shadow:0 14px 34px -22px rgba(13,15,19,.3)}
-.none{color:var(--ink-3);font-size:14px;font-family:var(--mono);
-      display:flex;align-items:center;margin:0}
-
-.badge{
-  flex:none;padding:1px 8px;border-radius:99px;
-  font-size:11px;letter-spacing:.05em;font-weight:600;
-  color:var(--accent);background:var(--accent-soft);border:1px solid #d8e6ff;
-}
-.page-anim{border-top:0;padding-top:0}
-.page-anim .shots{grid-template-columns:minmax(0,1fr)}
-.page-anim figure.shot{max-width:100%}
-
-/* ---------- 动态壁纸 ---------- */
-.wp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-    gap:40px;align-items:start}
-.wp-text p{margin-top:0}
-.wp-text ul{margin:0 0 18px;padding-left:22px;color:var(--ink-2);font-size:15px}
-.wp-text li{margin:8px 0}
-.wp-text b{color:var(--ink);font-weight:600}
-code{font-family:var(--mono);font-size:.88em;background:var(--panel);
-     padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
-.note{color:var(--ink-3);font-size:13px;font-family:var(--mono);
-      border-left:2px solid var(--accent);padding-left:14px;margin:0}
-
-/* ---------- footer ---------- */
-footer.site{border-top:1px solid var(--line);background:var(--bg-soft);
-  padding:40px 0 64px;margin-top:16px;color:var(--ink-3);font-size:13.5px}
-footer.site a{color:var(--accent);text-decoration:none}
-footer.site a:hover{text-decoration:underline}
-footer.site .tiny{font-size:12px;font-family:var(--mono);color:var(--ink-3);opacity:.85}
-footer.site .repo-inline{font-weight:600}
-
-/* ---------- 灯箱 ---------- */
-#lightbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
-  background:rgba(13,15,19,.9);padding:24px;cursor:zoom-out}
-#lightbox[hidden]{display:none}
-#lightbox img{max-width:min(96vw,1400px);max-height:86vh;width:auto;border-radius:10px;
-  background:#fff;box-shadow:0 30px 80px -30px rgba(0,0,0,.7);
-  image-rendering:pixelated}
-
-/* ---------- 窄屏 ---------- */
 @media (max-width:900px){
-  .wp{grid-template-columns:1fr;gap:26px}
-  .shots{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-  header.site{padding:48px 0 32px}
+  .gp-gallery .shots{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 }
+@media (max-width:640px){
+  .gp-gallery .shots{grid-template-columns:1fr}
+}
+
+/* 说明文档列宽稍微放宽，引脚表不至于太挤 */
+.gp-docs .prose{max-width:80ch}

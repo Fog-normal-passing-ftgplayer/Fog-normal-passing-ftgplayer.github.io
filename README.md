@@ -10,7 +10,7 @@ Fog 的个人博客 —— 固件、桌面主题、老游戏启动器，还有�
 index.html                    首页：招牌、精选项目、最近文章、全部项目、关于
 projects.html                 项目总览：卡片网格 + 按分类筛选
 projects/
-  gp-combine.html             GP-Combine 彩屏菜单图鉴（240×135 / 170×320 双分辨率 + 动画）
+  gp-combine.html             GP-Combine 项目主页：固件/源码下载、说明文档、界面图鉴（双分辨率 + 动画）、更新日志
   neon-hyprland.html          Neon · Hyprland Theme
   roadrush-launcher.html      Road Rush 30th Linux Launcher
   st7789.html                 GP2040-CE ST7789 彩屏支持（已归档）
@@ -23,10 +23,10 @@ about.html                    关于
 data/projects.js              全站项目数据（唯一来源）
 js/projects.js                渲染项目卡片 / 筛选 / 首页清单
 js/site.js                    灯箱 + 图片缺失兜底 + 背景轮换
-js/downloads.js               详情页「下载源码」卡片（GitHub 归档 + 国内加速通道）
-js/gp-combine.js              GP-Combine 图鉴的渲染与分辨率切换
+js/downloads.js               详情页「最新固件」「下载源码」卡片（GitHub Release / 归档 + 国内加速通道）
+js/gp-combine.js              GP-Combine 界面图鉴的渲染与分辨率切换
 css/site.css                  全站公共样式
-css/gp-combine.css            GP-Combine 图鉴专用样式
+css/gp-combine.css            GP-Combine 界面图鉴专用样式（其余样式在 site.css）
 assets/                       截图、动画、封面与品牌标记
 ```
 
@@ -45,15 +45,25 @@ python3 -m http.server 8000
 
 分类标签在 `data/projects.js` 的 `PROJECT_CATS` 里；`status: "archived"` 会显示成灰色的「已归档」徽章。
 
-## 下载源码与加速通道
+## 下载（固件 / 源码）与加速通道
 
-每个项目详情页顶部有一块「下载源码」卡片（`<div data-download="项目 id"></div>` 占位，由 `js/downloads.js` 按 `data/projects.js` 渲染），三条链接：
+详情页里由 `js/downloads.js` 渲染两类卡片，链接都走 `GH_PROXIES` 里的加速前缀：
+
+- **最新固件**（`<div data-firmware="项目 id"></div>`）—— 只有配置了 `release` 的项目才会出现。数据形如：
+  ```js
+  release: {
+    tag: "v0.1.5", name: "V0.1.5 Sync update", date: "2026-12-28",
+    assets: [{ file: "GPfusion.0.1.5.uf2", size: "3.1 MB", role: "手柄本体", desc: "……" }]
+  }
+  ```
+  链接拼成 `<加速前缀><repo>/releases/download/<tag>/<file>`，每个附件给「加速下载」和「原地址」两个按钮，卡片右上角另有指向 Releases 页的入口。发新版本只改 `release` 这几行。
+- **下载源码**（`<div data-download="项目 id"></div>`）—— 每个项目详情页都有，三条链接：
 
 - 主按钮 **国内加速下载**：`GH_PROXIES[0].prefix` + GitHub 官方归档地址
 - 备用线路 `GH_PROXIES[1]` 及之后各条
 - **GitHub 原地址**：不带加速的官方归档，海外或加速挂了时用
 
-原始地址由项目里的 `repo` + `source` 拼出：`source.type` 为 `tag` 时取 `/archive/refs/tags/<ref>.zip`，为 `branch` 时取 `/archive/refs/heads/<ref>.zip`；`source.size` 只是展示用的小字提示。
+  原始地址由项目里的 `repo` + `source` 拼出：`source.type` 为 `tag` 时取 `/archive/refs/tags/<ref>.zip`，为 `branch` 时取 `/archive/refs/heads/<ref>.zip`；`source.size` 只是展示用的小字提示。
 
 想换加速通道，只改 `data/projects.js` 顶部的 `GH_PROXIES` 数组（顺序即按钮顺序，第一项是主按钮，`action` 是按钮文字）；想升级某项目的下载版本，改那条 `source.ref` / `type` 即可，不用碰 HTML。
 
@@ -68,6 +78,14 @@ python3 -m http.server 8000
 ## 部署（GitHub Pages）
 
 推到 `main` 分支即可，Pages 来源选 `Deploy from a branch` / `main` / `/ (root)`；根目录的 `.nojekyll` 保留，让 `assets/` 等目录原样发布。
+
+## GP-Combine 页面维护
+
+`projects/gp-combine.html` 按「下载 → 说明文档 → 界面图鉴 → 更新日志」排列：
+
+- **固件 / 源码下载**：占位 + `js/downloads.js` 渲染，数据在 `data/projects.js`（改版本只动 `release` / `source`）。
+- **说明文档**（`#docs`）与**版本更新日志**（`#changelog`）：手写 HTML，直接在该文件里改；日志按 `<ol class="chlog">` 里一条 `<li class="cl">` 一个版本，最新的放最前面并加 `<span class="cl-new">最新</span>`。发新版本时：改 download 的 `release`、把上一版的「最新」标记去掉、在日志顶部加一条。
+- **界面图鉴**（`#gallery`）：仍是 `js/gp-combine.js` 按 `SHOTS` 配置渲染，`?res=240/320` 深链保留；灯箱、缺图提示、背景轮换交给 `site.js`（本页脚本不再自带灯箱）。
 
 ## GP-Combine 图鉴的素材说明
 

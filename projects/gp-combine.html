@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GP-Combine · 彩色屏幕菜单 · Fog的杂物间</title>
-<meta name="description" content="GP-Combine 是基于 GP2040-CE 的双芯格斗手柄固件：Pico 负责输入与灯效，ESP32-S3 驱动 240×135 / 170×320 全彩屏幕，带滑动菜单与 GIF 动态壁纸。">
+<title>GP-Combine · 双芯全彩无线格斗手柄固件 · Fog的杂物间</title>
+<meta name="description" content="GP-Combine 是基于 GP2040-CE 的双芯格斗手柄固件：Pico 负责输入与灯效，ESP32-S3 驱动 240×135 / 170×320 全彩屏幕与滑动菜单。本页含说明文档、界面图鉴、版本更新日志，以及最新 v0.1.5 固件 .uf2 下载。">
 <link rel="icon" href="../assets/brand/fog.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/site.css?v=3">
-<link rel="stylesheet" href="../css/gp-combine.css?v=8">
+<link rel="stylesheet" href="../css/site.css?v=4">
+<link rel="stylesheet" href="../css/gp-combine.css?v=9">
 </head>
 <body data-res="320">
 
@@ -24,91 +24,412 @@
   </div>
 </nav>
 
-<header class="site">
-  <div class="wrap">
-    <div class="topbar">
-      <h1>GP-Combine<span class="dot">.</span></h1>
-      <a class="repo" href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine"
-         target="_blank" rel="noopener">GitHub 仓库 <span class="arrow">↗</span></a>
+<main class="wrap">
+  <a class="crumb" href="../projects.html">← 项目</a>
+
+  <header class="detail-head">
+    <div class="tags">
+      <span class="badge active"><span class="dot"></span>维护中</span>
+      <span class="badge cat">固件</span>
+      <span class="badge plain">C</span>
+      <span class="badge plain">★ 8</span>
+      <span class="badge plain">最新 v0.1.5</span>
+      <span class="badge plain">更新 2026-12-30</span>
     </div>
-    <p class="tagline">全彩屏幕 · 滑动菜单 · <em>GIF 动态壁纸</em></p>
-    <p class="sub">基于 GP2040-CE 的双芯格斗手柄固件 —— Pico 管输入与灯效，ESP32-S3 管屏幕、菜单与无线</p>
-    <div class="controls">
+    <h1>GP-Combine</h1>
+    <p class="lede">基于 GP2040-CE 的双芯全彩无线格斗手柄固件：Pico 负责输入与灯效，ESP32-S3 驱动 240×135 / 170×320 全彩屏幕、滑动菜单与无线，外加一台什么都敢改的配置助手。</p>
+    <div class="actions">
+      <a class="btn" href="#firmware">下载最新固件 <span class="arrow">↓</span></a>
+      <a class="btn ghost" href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine" target="_blank" rel="noopener">GitHub 仓库 <span class="arrow">↗</span></a>
+      <a class="btn ghost" href="#docs">说明文档</a>
+      <a class="btn ghost" href="#gallery">界面图鉴</a>
+      <a class="btn ghost" href="#changelog">更新日志</a>
+    </div>
+  </header>
+
+  <!-- 最新固件：由 js/downloads.js 按 data/projects.js 里的 release 渲染（加速通道同源码下载）；#firmware 锚点落在这个占位上 -->
+  <div data-firmware="gp-combine" id="firmware"></div>
+  <!-- 源码包：由 js/downloads.js 按 repo + source 渲染 -->
+  <div data-download="gp-combine"></div>
+
+  <!-- ===================== 01 说明文档 ===================== -->
+  <section class="section gp-docs" id="docs">
+    <div class="sec-head">
+      <h2><span class="num">01</span> 说明文档</h2>
+      <a class="more" href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine#readme" target="_blank" rel="noopener">仓库 README ↗</a>
+    </div>
+    <div class="prose">
+      <p>GP-Combine 是在 <a href="https://github.com/OpenStickCommunity/GP2040-CE" target="_blank" rel="noopener">GP2040-CE</a> 基础上深度定制的手柄固件，面向「平民向」玩家：把原版需要电脑 / 网页才能完成的配置，直接搬到手柄上的一块彩色屏幕里，全程中文引导。项目分两个版本——<b>正式版</b>（ESP32-S3 + Pico 双芯，240×135 / 170×320 全彩屏）与 <b>Lite 版</b>（单 Pico + 128×64 单色 I2C 屏）。</p>
+
+      <h3>正式版：相比 GP2040-CE 原版新增</h3>
+      <ul>
+        <li><b>双芯架构</b> —— Pico 负责手柄输入与 WS2812B 灯效，ESP32-S3 负责全彩屏幕与菜单，两者以 921600 高速 UART 互联。</li>
+        <li><b>全彩滑动菜单</b> —— 6 大页面（设置 / 电池 / 灯光 / 背景 / 休眠 / 无线），程序绘制图标 + 内置中文字库。</li>
+        <li><b>按键布局可视化</b> —— 街机 / HITBOX / WASD / 自定义四套布局，按键按下实时高亮，支持输入历史记录。</li>
+        <li><b>背景图系统</b> —— 5 档透明度、水平 / 垂直翻转、反色，可自由更换背景。</li>
+        <li><b>动态壁纸 / GIF 屏保</b> —— GIF 由配置助手转成调色板帧序列写入卡内 <code>/wp/1.gfr</code>，同一个文件两种用途：休眠 → 屏保模式选 <b>GIF</b> 就是 GIF 屏保，选其它则当动态壁纸（主界面循环播放、屏保自动禁用）。固件不再内嵌 GIF（240×135 因此从 2.16MB 降到 724KB），换壁纸不用重刷固件。</li>
+        <li><b>无线手柄模式</b> —— nRF24L01 固定信道 + 固定地址，接收端插电脑即用，配对后自动切换输入模式。</li>
+        <li><b>电池检测</b> —— Pico 侧 VSYS 采样，屏幕实时显示电量 / USB 状态。</li>
+        <li><b>菜单静音</b> —— 进入菜单自动停止 USB 手柄输出，防止对战时误触。</li>
+        <li><b>比赛锁键</b> —— 机内菜单一键锁住 HOME / PS 等系统键并禁用进菜单的快捷键，主界面按键配色转红；按住 <kbd>S1</kbd> + <kbd>S2</kbd> 两秒解除。</li>
+        <li><b>屏保与彩蛋</b> —— 字母雨、更新过的原版屏保、自定义 GIF 屏保；菜单的两个选项之中还藏着一个男人。</li>
+        <li><b>配置助手（PC，Windows / Linux）</b> —— 引导式定制：背景图自动转分辨率、按键布局可视化编辑、热键 / 灯序配置、GIF 压缩、配置备份导入导出。</li>
+      </ul>
+
+      <h3>Lite 版：单 Pico + 单色屏</h3>
+      <ul>
+        <li>128×64 单色 I2C 屏幕 + 中文滑动菜单（设置 / 显示 / 灯光 / 休眠 / 系统）。</li>
+        <li>移植正式版滑动菜单交互：上下滑动动画、滚动条、滑块调节、保存确认弹窗。</li>
+        <li>屏保（含 MATRIX）与流水灯效；进菜单同样停止 USB 输出。</li>
+        <li>保留原版全部输入能力、RGB 灯效与 Web 配置。</li>
+      </ul>
+
+      <h3>快速上手</h3>
+      <ol>
+        <li><b>手柄本体</b>：下载 <code>GPfusion.*.uf2</code>，按住 Pico 上的 <kbd>BOOTSEL</kbd> 再插 USB，电脑出现 <code>RPI-RP2</code> 盘后把文件拖进去，自动重启生效。</li>
+        <li><b>ESP32-S3 屏幕端</b>：用仓库里的配置助手（<code>pc_app/</code>）连接 ESP32-S3 编译上传；接线对照下方「引脚占用」。</li>
+        <li><b>无线接收端</b>：只有用无线时才需要。接收器插电脑即用，固件按手里的板子二选一——普通 Pico 刷 <code>GPreceiverPico.*.uf2</code>，RP2040-Zero 刷 <code>GPReceiverZero.*.uf2</code>。</li>
+      </ol>
+
+      <h3>滑动菜单</h3>
+      <ul>
+        <li>长按 <kbd>S2</kbd> 三秒进入菜单，十字键 / 左摇杆左右滑动页面，<kbd>A</kbd> 确定、<kbd>B</kbd> 返回。</li>
+        <li>6 大页面：设置 / 电池 / 灯光 / 背景 / 休眠 / 无线，底部缩略方块同步指示当前位置。</li>
+        <li>子页面支持上下滑动 + 滚动条 + 丝滑动画；滑块选项按 A 进入调节、B 退出，右侧实时显示数值。</li>
+        <li>修改后按 B 返回会弹出「是否立即保存」确认框。</li>
+        <li>彩蛋：菜单内「右-左」交替 12 连击触发。</li>
+      </ul>
+
+      <h3>输入延迟</h3>
+      <p>有线延迟采用 GP2040-CE 官方实测数据（v0.7.12，默认 1000 Hz 轮询）；GP-Combine 保留原版完整输入路径，有线延迟与原版一致。</p>
+      <div class="table-wrap">
+<table>
+        <thead><tr><th>输入模式</th><th>轮询率</th><th>最小</th><th>最大</th><th>平均</th></tr></thead>
+        <tbody>
+          <tr><td>XInput</td><td>1000 Hz</td><td>0.45 ms</td><td>1.28 ms</td><td>0.76 ms</td></tr>
+          <tr><td>Switch</td><td>1000 Hz</td><td>0.41 ms</td><td>1.22 ms</td><td>0.72 ms</td></tr>
+          <tr><td>HID</td><td>1000 Hz</td><td>0.42 ms</td><td>1.25 ms</td><td>0.73 ms</td></tr>
+          <tr><td>PS3</td><td>1000 Hz</td><td>0.52 ms</td><td>1.46 ms</td><td>0.83 ms</td></tr>
+          <tr><td>PS4</td><td>1000 Hz</td><td>0.55 ms</td><td>2.33 ms</td><td>0.90 ms</td></tr>
+          <tr><td>PS5</td><td>1000 Hz</td><td>0.55 ms</td><td>2.38 ms</td><td>0.91 ms</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p>无线链路：Pico → UART(921600) → ESP32-S3 → nRF24(2 Mbps) → 接收端 Pico → USB。按键按下时立即发送，空闲时 1 ms 心跳保活。同一台 PC 上同时插有线本体和无线接收器，按同一个键，用 <code>tools/wireless_latency_probe.py</code> 实测两条链路的边沿差值（172 对样本）：</p>
+      <div class="table-wrap">
+<table>
+        <thead><tr><th>指标</th><th>数值</th></tr></thead>
+        <tbody>
+          <tr><td>中位附加延迟</td><td><b>0.98 ms</b></td></tr>
+          <tr><td>平均</td><td>0.95 ms</td></tr>
+          <tr><td>p95</td><td>1.63 ms</td></tr>
+          <tr><td>最大</td><td>2.29 ms</td></tr>
+        </tbody>
+      </table>
+</div>
+      <div class="table-wrap">
+<table>
+        <thead><tr><th>输入模式</th><th>有线平均</th><th>无线附加（实测中位）</th><th>无线总延迟（约）</th></tr></thead>
+        <tbody>
+          <tr><td>XInput</td><td>0.76 ms</td><td>≈1.0 ms</td><td>≈1.8 ms</td></tr>
+          <tr><td>Switch</td><td>0.72 ms</td><td>≈1.0 ms</td><td>≈1.7 ms</td></tr>
+          <tr><td>HID</td><td>0.73 ms</td><td>≈1.0 ms</td><td>≈1.7 ms</td></tr>
+          <tr><td>PS3</td><td>0.83 ms</td><td>≈1.0 ms</td><td>≈1.8 ms</td></tr>
+          <tr><td>PS4</td><td>0.90 ms</td><td>≈1.0 ms</td><td>≈1.9 ms</td></tr>
+          <tr><td>PS5</td><td>0.91 ms</td><td>≈1.0 ms</td><td>≈1.9 ms</td></tr>
+        </tbody>
+      </table>
+</div>
+      <blockquote>
+        <p>测量方法：有线本体和无线接收器同时插同一台 PC，按同一个键，比较两边 evdev 边沿的时间差。两端各有一个 ≤1 ms 的 USB 轮询相位，单次会有 ±1 ms 抖动，所以看中位 / p95。</p>
+        <p><b>测的时候 ESP32 的 USB 不能插在电脑上</b>：GPIO43/44 同时是 ESP32 的 USB 串口和 Pico 链路，插着电脑时两边 TX 会对推，输入帧被破坏，测出来会虚高到 3 ms 以上。</p>
+        <p>链路各段：UART 帧约 0.2 ms + nRF24 传输 / ACK 约 0.2–0.4 ms + 接收端轮询 / 上报，实际以使用环境为准。</p>
+      </blockquote>
+
+      <h3>引脚占用</h3>
+      <p>四张表按板子分开，默认折叠，点开查看。</p>
+      <details>
+        <summary>ESP32-S3（正式版 · 显示 / 菜单 / 无线主机）<small>14 脚</small></summary>
+        <div class="table-wrap">
+<table>
+          <thead><tr><th>引脚</th><th>功能</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>GPIO8</td><td>屏幕 RST</td><td>ST7789 复位</td></tr>
+            <tr><td>GPIO9</td><td>屏幕 DC</td><td>ST7789 数据 / 命令</td></tr>
+            <tr><td>GPIO10</td><td>屏幕 CS</td><td>ST7789 片选</td></tr>
+            <tr><td>GPIO11</td><td>SPI MOSI</td><td>屏幕数据（写）</td></tr>
+            <tr><td>GPIO12</td><td>SPI SCK</td><td>屏幕时钟</td></tr>
+            <tr><td>GPIO13</td><td>屏幕背光 BL</td><td>PWM 调光</td></tr>
+            <tr><td>GPIO43</td><td>UART0 TX</td><td>→ Pico RX（GPIO1）</td></tr>
+            <tr><td>GPIO44</td><td>UART0 RX</td><td>← Pico TX（GPIO0）</td></tr>
+            <tr><td>GPIO14</td><td>nRF24 CSN</td><td>无线片选</td></tr>
+            <tr><td>GPIO15</td><td>nRF24 CE</td><td>无线使能</td></tr>
+            <tr><td>GPIO16</td><td>nRF24 SCK</td><td>无线时钟</td></tr>
+            <tr><td>GPIO17</td><td>nRF24 MOSI</td><td>无线数据（写）</td></tr>
+            <tr><td>GPIO18</td><td>nRF24 MISO</td><td>无线数据（读）</td></tr>
+            <tr><td>GPIO48</td><td>板载活动指示</td><td>板载 WS2812 数据脚，固件按普通 LED 驱动</td></tr>
+          </tbody>
+        </table>
+</div>
+      </details>
+      <details>
+        <summary>Pico（正式版 · 手柄端）<small>10 脚 + USB</small></summary>
+        <div class="table-wrap">
+<table>
+          <thead><tr><th>引脚</th><th>功能</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>GPIO0</td><td>UART0 TX</td><td>→ ESP32 RX（GPIO44）</td></tr>
+            <tr><td>GPIO1</td><td>UART0 RX</td><td>← ESP32 TX（GPIO43）</td></tr>
+            <tr><td>GPIO2–5</td><td>十字键</td><td>UP / DOWN / RIGHT / LEFT</td></tr>
+            <tr><td>GPIO6–13</td><td>动作键</td><td>B1 / B2 / R2 / L2 / B3 / B4 / R1 / L1</td></tr>
+            <tr><td>GPIO15</td><td>保留</td><td>addon 占用</td></tr>
+            <tr><td>GPIO16–21</td><td>功能键</td><td>S1 / S2 / L3 / R3 / A1 / A2</td></tr>
+            <tr><td>GPIO25</td><td>链路指示灯</td><td>UART ACK 时点亮</td></tr>
+            <tr><td>GPIO28</td><td>WS2812B 数据</td><td>RGB 灯带</td></tr>
+            <tr><td>GPIO29</td><td>电池检测</td><td>ADC（VSYS/3）</td></tr>
+            <tr><td>USB</td><td>手柄输出</td><td>连接电脑 / 主机</td></tr>
+          </tbody>
+        </table>
+</div>
+      </details>
+      <details>
+        <summary>Pico（无线接收端）<small>6 脚 + USB</small></summary>
+        <div class="table-wrap">
+<table>
+          <thead><tr><th>引脚</th><th>功能</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>GPIO2</td><td>nRF24 SCK</td><td>无线时钟</td></tr>
+            <tr><td>GPIO3</td><td>nRF24 MOSI</td><td>无线数据（写）</td></tr>
+            <tr><td>GPIO4</td><td>nRF24 MISO</td><td>无线数据（读）</td></tr>
+            <tr><td>GPIO5</td><td>nRF24 CSN</td><td>无线片选</td></tr>
+            <tr><td>GPIO6</td><td>nRF24 CE</td><td>无线使能</td></tr>
+            <tr><td>GPIO25</td><td>链路 / 配对指示灯</td><td>状态指示</td></tr>
+            <tr><td>USB</td><td>手柄输出</td><td>连接电脑 / 主机</td></tr>
+          </tbody>
+        </table>
+</div>
+      </details>
+      <details>
+        <summary>Pico（Lite 版 · 单 Pico + 单色屏）<small>8 项 + USB</small></summary>
+        <div class="table-wrap">
+<table>
+          <thead><tr><th>引脚</th><th>功能</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>GPIO0 / GPIO1</td><td>I2C 屏幕</td><td>SDA / SCL（128×64 单色屏）</td></tr>
+            <tr><td>GPIO2–5</td><td>十字键</td><td>UP / DOWN / RIGHT / LEFT</td></tr>
+            <tr><td>GPIO6–13</td><td>动作键</td><td>B1 / B2 / R2 / L2 / B3 / B4 / R1 / L1</td></tr>
+            <tr><td>GPIO14</td><td>TURBO</td><td>连发键</td></tr>
+            <tr><td>GPIO15</td><td>TURBO LED</td><td>连发指示灯</td></tr>
+            <tr><td>GPIO16–21</td><td>功能键</td><td>S1 / S2 / L3 / R3 / A1 / A2</td></tr>
+            <tr><td>GPIO28</td><td>WS2812B 数据</td><td>RGB 灯带</td></tr>
+            <tr><td>USB</td><td>手柄输出</td><td>连接电脑 / 主机（保留 Web 配置）</td></tr>
+          </tbody>
+        </table>
+</div>
+      </details>
+
+      <h3>更多文档</h3>
+      <ul>
+        <li><a href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine/blob/main/docs/host-lighting.md" target="_blank" rel="noopener">docs/host-lighting.md</a> —— 主机灯光协议 HLP 1.0：HostLighting / LightingReport / KeyboardInterface 等 USB 功能。</li>
+        <li><a href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine/blob/main/docs/ddi-socd.md" target="_blank" rel="noopener">docs/ddi-socd.md</a> —— 双方向输入（DDI）与 SOCD 模式的实测记录。</li>
+        <li><a href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine/tree/main/pc_app" target="_blank" rel="noopener">pc_app/</a> —— GP-Fusion 配置助手源码与运行说明（Windows / Linux）。</li>
+        <li><a href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine/tree/main/GP-combine%E5%9B%BA%E4%BB%B6%E5%BD%A9%E5%B1%8F%E6%A8%A1%E6%8B%9F%EF%BC%88linux%E7%89%88%E6%9C%AC%EF%BC%89" target="_blank" rel="noopener">界面仿真器</a> —— 把固件渲染层搬到电脑上跑，改主题不用刷机（仓库里 Linux / Windows 两个版本目录）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 02 界面图鉴 ===================== -->
+  <section class="section gp-gallery" id="gallery">
+    <div class="sec-head">
+      <h2><span class="num">02</span> 界面图鉴</h2>
+      <span class="more" style="color:var(--ink-3);cursor:default">点击任意图片放大</span>
+    </div>
+    <div class="gp-controls">
       <div class="switch" role="group" aria-label="屏幕分辨率">
         <button type="button" data-res="240">240 × 135</button>
         <button type="button" data-res="320" class="on">170 × 320</button>
       </div>
       <p class="hint">同一套固件、同一套菜单，两种屏幕尺寸</p>
     </div>
-  </div>
-</header>
-
-<main>
-
-  <section id="download" class="wrap">
-    <div data-download="gp-combine"></div>
-  </section>
-
-  <section id="hero" class="wrap">
-    <figure class="hero-frame">
+    <figure class="shot hero-frame">
       <img id="hero-img" alt="主界面（动态壁纸）" width="640" height="340" decoding="async">
+      <figcaption>主界面 · GIF 动态壁纸作背景 —— 60 帧 / 3 秒循环（20fps），与真机等速</figcaption>
     </figure>
-    <p class="cap">主界面 · GIF 动态壁纸作背景 —— 60 帧 / 3 秒循环（20fps），与真机等速</p>
-  </section>
-
-  <section id="menu" class="wrap">
-    <h2><span class="num">01</span> 滑动菜单</h2>
-    <p class="lead">
-      长按 <kbd>S2</kbd> 三秒进菜单；<kbd>←</kbd> <kbd>→</kbd> 滑动换页，
-      <kbd>A</kbd> 进子页，<kbd>B</kbd> 返回。<br>
-      每个页面下面是它的封面图和全部选项列表 —— 一张图里能看到该组的所有项和当前值。
-    </p>
     <div id="pages"></div>
+    <p class="gp-foot-note">长按 <kbd>S2</kbd> 三秒进菜单；<kbd>←</kbd> <kbd>→</kbd> 滑动换页，<kbd>A</kbd> 进子页，<kbd>B</kbd> 返回。截图与动画由固件渲染层在宿主机上直接产出（同一份 .ino 源码，非重绘），点击图片可放大。</p>
   </section>
 
-  <section id="wallpaper" class="wrap">
-    <h2><span class="num">02</span> 动态壁纸</h2>
-    <div class="wp">
-      <figure class="shot">
-        <img id="wp-img" alt="动态壁纸主界面" decoding="async">
-        <figcaption>主界面 · 动态壁纸</figcaption>
-      </figure>
-      <div class="wp-text">
-        <p>把一段 GIF 丢进配置助手，它会转成 RGB565 调色板帧序列写进手柄，主界面就以它作背景循环播放 —— 按键布局和摇杆指示浮在上面。</p>
-        <ul>
-          <li><b>60 帧 / 3 秒循环</b>，按 GIF 原始节奏（本例 20fps），页面与真机等速</li>
-          <li><b>16 / 32 色调色板</b>可选，32 色画质更好</li>
-          <li>开启动态壁纸时<b>屏保自动禁用</b>，避免两套动画打架</li>
-          <li>壁纸来自卡内文件 <code>/wp/1.gfr</code>，可随时替换</li>
-        </ul>
-        <p class="note">截图与动画都是固件本体在电脑上渲染出来的真实画面，不是重绘，播放速度与真机一致（每帧 50ms）。</p>
-      </div>
+  <!-- ===================== 03 版本更新日志 ===================== -->
+  <section class="section" id="changelog">
+    <div class="sec-head">
+      <h2><span class="num">03</span> 版本更新日志</h2>
+      <a class="more" href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine/releases" target="_blank" rel="noopener">GitHub Releases ↗</a>
     </div>
+
+    <ol class="chlog">
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.5</span><span class="cl-date">2026-12-28</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">V0.1.5 Sync update <span class="cl-new">最新</span></h3>
+          <p>全面同步上游 GP2040-CE 0.8.0：</p>
+          <ul>
+            <li><b>全新 PS5 驱动</b> —— 移除旧的 p5general 驱动，改用 <code>drivers/ps5</code> 下的 PS5AuthDetector / PS5Driver / PS5ModeDriver，新增 MayflashS5Dongle、P5GeneralDongle 认证模块；认证与外部加密狗解耦，支持多 HID 接口记忆、热插拔自动回退、PS4 模式认证狗兼容，未插狗也能先以未签名报告工作。</li>
+            <li><b>Unified / Advanced SOCD</b> —— 移除 slider_socd，新增 <code>advanced_socd.h</code>，支持 4 组可自定义命名的 SOCD 槽位；上下 / 左右两轴可各自独立设置 Neutral / Last-Win / First-Win / Off，上方向额外支持 Up-Priority。</li>
+            <li><b>USB Function 架构与主机灯光协议</b> —— 新增 usbfunctionmanager / gpusbfunction 通用框架；新增 HostLighting（HLP 1.0，宿主可驱动板载 RGB 与反应灯）、LightingReport、KeyboardInterface、AbsoluteAnalog 等 USB 功能。</li>
+            <li><b>新增依赖库</b> —— lib/Noisy（RTTTL 旋律播放）、lib/QuadratureEncoder（基于 PIO 的正交编码器采集）。</li>
+            <li><b>主机驱动修复与兼容</b> —— DualsensePS5Host、DrivingForceHost、DualshockPS4Host、GoogleStadioHost、SwitchProHost、Xbox360Host 等。</li>
+            <li><b>板卡配置扩充</b> —— 新增 54 款官方板卡（Haute42 COSMOX 全系列、Mavercade Keeb Fighter / Brawler 系列、SpeedyLabs LightFox 等；configs 新增 200 个文件、删除 21 个）。</li>
+            <li><b>Web 配置器与多语言同步</b> —— 新增 AdvancedSOCD、AbsoluteAnalog、HostLighting、LightingReport 等页面与组件，英 / 法 / 日 / 韩 / 简中文案同步更新。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.4</span><span class="cl-date">2026-12-15</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">V0.1.4 UI update</h3>
+          <ul>
+            <li>修复配置助手无法及时响应变更仿真器的问题。</li>
+            <li>动态壁纸上限增加到 120 帧。</li>
+            <li>新增「指令教练」：显示按下命令耗费的帧数和干净度（多插方向会变橙 + !）。</li>
+            <li>新增小图标在上、选项在下的菜单样式。</li>
+            <li>新增「放大输入历史」，类似 Haute42 彩屏固件的大字输入历史效果。</li>
+            <li>替换点阵字体，英文字体更美观。</li>
+            <li>新增动态壁纸透明度设置。</li>
+            <li>新增关于页面，可清晰查看当前固件版本。</li>
+            <li>修复配置助手布局大小对不上实机的问题。</li>
+            <li>按键标签 B1–B4 改为 ABXY。</li>
+            <li>补全字库。</li>
+            <li>移除了 herobrine。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.3</span><span class="cl-date">2026-11-17</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">0.1.3 UI + 仿真器更新</h3>
+          <ul>
+            <li>变更 Web Config 与配置助手的界面 UI，Lite 版同步改动。</li>
+            <li>新开发固件仿真器：可在电脑上模拟运行 GP-Combine，预览自定义主题是否满意。</li>
+            <li>配置助手布局编辑现在可以编辑状态栏和电池 / 无线标识的位置。</li>
+            <li>新适配 172×320（1.48 寸 ST7789）屏幕分辨率。</li>
+            <li>优化固件启动流程。</li>
+            <li>同步 GP2040-CE 最新源码变化，LED 系统变革。</li>
+            <li>修复滑动菜单有时无法正常滑动的问题。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.2</span><span class="cl-date">2026-10-23</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">接收端更新</h3>
+          <ul>
+            <li>ESP32 无线子菜单新增「让接收器进入 BOOTSEL 模式」，现在可以远程控制接收器进入刷机模式。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.2b</span><span class="cl-date">2026-10-13</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">v0.1.2b + Lite v0.1.1b</h3>
+          <ul>
+            <li>修复 Lite 版配置助手修改布局时，hitbox 与摇杆布局同时出现的 bug。</li>
+            <li>修复正式版无线 tx 淤积导致的无线丢包问题。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.2</span><span class="cl-date">2026-09-10</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">V0.1.2</h3>
+          <ul>
+            <li>ESP32 底层存储机制更新，现在可以随便刷入 3000KB 以下的 GIF 与动态壁纸。</li>
+            <li>新增动态壁纸功能，启用时屏保会被禁用。</li>
+            <li>新增「小游戏」菜单：可在 170×320 大屏上运行 NES 游戏。</li>
+            <li>修复若干致命性 fatal panic bug。</li>
+            <li>配置助手新增「NES 菜单」「整机重刷」选项，可导入 NES ROM、清空并重刷 ESP32。</li>
+            <li>显示逻辑从 Arduino SPI 更换为 IDF DMA。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.1</span><span class="cl-date">2026-08-27</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">Theme update</h3>
+          <ul>
+            <li>设置 → 显示 下新增「主题」，共 6 套：默认（黑）/ 品牌橙 / 绯红 / 翠绿 / 紫罗兰 / 青蓝；主题影响滑动菜单背景、标题文字、图标描边与选中高亮，切换时实时预览。</li>
+            <li>新增开机动画：乱码故障风。</li>
+            <li>修复断电保存的一个小 bug。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.0b</span><span class="cl-date">2026-08-25</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">Hotfix v0.1.0b &amp; Lite V0.1.1a</h3>
+          <ul>
+            <li>修复 GP Fusion 初次烧录时按下 S2 不出菜单的问题。</li>
+            <li>给 GP Fusion 添加 Web Config，可设置 Pico 侧配置。</li>
+            <li>加回断电保存。</li>
+            <li>配置助手正式版子页新增网络配置分区（版本号到 0.5.0）。</li>
+            <li>Lite 版：修复 S2 进不了菜单的问题。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.1a</span><span class="cl-date">2026-08-21</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">Hotfix V0.1.1a · 无线重制</h3>
+          <ul>
+            <li>无线底层大换血，合并了之前的 gp2040ce-wireless 项目，真正意义上的低延迟。</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="cl">
+        <div class="cl-meta"><span class="cl-ver">v0.1.1</span><span class="cl-date">2026-08-20</span></div>
+        <div class="cl-body">
+          <h3 class="cl-title">V0.1.1 · 无线修复</h3>
+          <ul>
+            <li>开启 2 字节 CRC 校验：坏包被射频层直接丢弃，根治按键乱跳、时连时断、非法模式写入配置导致卡死。</li>
+            <li>固定信道 120：删掉菜单里的信道选项，无线默认开启并写死，永远和接收端一致。</li>
+            <li>暂时删除断电保存：每次开机都是干净默认（无线开、信道 120）。</li>
+            <li>接收端稳定性：模式未知（0xFF）不配对不切换、非法模式（&gt;16）一律拒绝、输入释放窗口 500 → 1000ms。</li>
+            <li>新增 RP2040-Zero 无线接收器固件支持：红灯闪烁为未连接，绿灯常亮为已连接。</li>
+            <li>配置助手：下载 ESP32 组件时标注需要科学上网，超时断开后可以重新主动下载。</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <p class="cl-foot">版本按 GitHub Releases 顺序整理，早期标签命名不太统一，以仓库 Releases 页面为准。</p>
   </section>
 
-  <section id="more" class="wrap">
-    <div class="pager">
-      <a class="prev" href="../projects.html"><span>← 返回</span><b>全部项目</b></a>
-      <a class="next" href="neon-hyprland.html"><span>下一个 →</span><b>Neon · Hyprland Theme</b></a>
-    </div>
-  </section>
-
+  <nav class="pager">
+    <a class="prev" href="../projects.html"><span>← 返回</span><b>全部项目</b></a>
+    <a class="next" href="neon-hyprland.html"><span>下一个 →</span><b>Neon · Hyprland Theme</b></a>
+  </nav>
 </main>
 
-<footer class="site">
+<footer class="site-foot">
   <div class="wrap">
-    <p>GP-Combine · 基于 <a href="https://github.com/OpenStickCommunity/GP2040-CE" target="_blank" rel="noopener">GP2040-CE</a>（MIT）深度定制 ·
-       本固件以 <b>GPL-3.0</b> 发布 ·
-       <a class="repo-inline" href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine"
-          target="_blank" rel="noopener">源码仓库 ↗</a></p>
-    <p class="tiny">页面里的截图与动画由固件渲染层在宿主机上直接产出（同一份 .ino 源码，非重绘）。</p>
+    <div class="row">
+      <span>© 2026 Fog的杂物间 · 由 Fog 手工堆放</span>
+      <span><a href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine" target="_blank" rel="noopener">源码仓库</a>　·　<a href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine/releases" target="_blank" rel="noopener">Releases</a>　·　<a href="../projects.html">项目</a>　·　<a href="../posts.html">文章</a>　·　<a href="../about.html">关于</a></span>
+    </div>
+    <p class="tiny">GP-Combine 基于 GP2040-CE（MIT）深度定制，本固件以 GPL-3.0 发布；页面截图与动画由固件渲染层在宿主机上直接产出。</p>
   </div>
 </footer>
 
-<div id="lightbox" hidden><img alt=""></div>
-
 <script src="../data/projects.js"></script>
-<script src="../js/downloads.js?v=1"></script>
-<script src="../js/gp-combine.js?v=8"></script>
+<script src="../js/downloads.js?v=2"></script>
+<script src="../js/gp-combine.js?v=9"></script>
+<script src="../js/site.js?v=2"></script>
 </body>
 </html>
