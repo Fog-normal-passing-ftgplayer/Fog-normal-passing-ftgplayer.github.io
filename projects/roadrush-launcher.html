@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road Rush 30th Linux Launcher · Fog的杂物间</title>
+<meta name="description" content="Road Rash 30 周年纪念版的 Linux 启动器：自动探测 Wine / Proton、音乐版本一键切换，外加一套把游戏里从未播放过的经典 MIDI 解出来并渲染回游戏槽位的工具链。">
+<link rel="icon" href="../assets/brand/fog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css?v=1">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/brand/fog.svg" alt="" width="28" height="28">Fog的杂物间<small>~/closet</small></a>
+    <div class="navlinks">
+      <a href="../index.html">首页</a>
+      <a href="../projects.html" aria-current="page">项目</a>
+      <a href="../posts.html">文章</a>
+      <a href="../about.html">关于</a>
+      <a class="gh" href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="crumb" href="../projects.html">← 项目</a>
+
+  <header class="detail-head">
+    <div class="tags">
+      <span class="badge active"><span class="dot"></span>维护中</span>
+      <span class="badge cat">游戏工具</span>
+      <span class="badge plain">Python</span>
+      <span class="badge plain">★ 0</span>
+      <span class="badge plain">更新 2026-12-15</span>
+    </div>
+    <h1>Road Rush 30th Linux Launcher</h1>
+    <p class="lede">Road Rash 30 周年纪念版的 Linux 启动器，外加一套把「经典 MIDI 音乐」救回来的工具链。</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/Fog-normal-passing-ftgplayer/Roadrush-30th-Linux-launcher" target="_blank" rel="noopener">GitHub 仓库 <span class="arrow">↗</span></a>
+      <a class="btn ghost" href="#gallery">看截图</a>
+    </div>
+  </header>
+
+  <section class="prose">
+    <h2>背景</h2>
+    <p>30 周年版是重新编译的（PDB 路径里甚至带着 <code>CLAUDE</code> 和 <code>BETA-2</code>），但引擎和音频一层没动：还是 DirectDraw、还是 AWE32 硬件音源路线、还是 8-bit / 22.05 kHz 的 <code>.RRA</code>。结果在现代 Linux + Wine 上有一串固定的坑：</p>
+    <ul>
+      <li>启动后只弹一个空 <code>Warning</code> 就退出——安装检测在读注册表；</li>
+      <li>片头影片在 Wine 下要么崩（dxva2），要么黑屏静音（winegstreamer 解析失败）；</li>
+      <li>全屏后时不时「卡住」，要 Alt+Tab 才恢复——XWayland + KWin 的遮挡判定 + 影片独立窗口；</li>
+      <li><b><code>Game music</code>（原版 MIDI）在没 AWE 卡的机器上永远没声音。</b></li>
+    </ul>
+    <p>这个项目把这些坑逐个填掉，顺手把游戏里从未被播放过的原始 MIDI 曲目（私有 <code>RIFF/MIDS</code> 格式）解出来、渲染成音频、替换进游戏。</p>
+
+    <h2>启动器（GTK4）</h2>
+    <ul>
+      <li><b>首次运行向导</b> —— 扫描系统里的 Wine / Proton（<code>compatibilitytools.d</code>、<code>steamapps/common/Proton*</code>、<code>/opt/*</code>），选一个注册为运行环境；游戏目录自动检测。</li>
+      <li><b>音乐版本一键切换</b> —— 经典 MIDI 重编版 / 30 周年纪念版新曲 / 真·原版音乐，随时切换、重开游戏生效。</li>
+      <li><b>运行选项</b> —— 虚拟桌面模式、MIDI 软音源（fluidsynth + ALSA 桥）、有没有路上车流，都是勾选项。</li>
+      <li><b>试听</b> —— 不用进游戏，先听 30 秒再决定。</li>
+    </ul>
+
+    <h2>音乐工具链</h2>
+    <ul>
+      <li><code>make-classic-music.sh</code>：MIDS 解码 → MIDI 清理 / 起音对齐 → 按各曲 BPM 渲染 → 响度归一 → 替换游戏槽位，约 30 秒跑完，原版自动备份（菜单曲 <code>HB_TRIP</code> 保持原版）。</li>
+      <li><code>audio-to-rra.sh</code>：把任意音频换成指定槽位，一次可以换多个，同样自动备份、可还原。</li>
+      <li>逆向笔记在 <code>docs/FORMATS.md</code>：MIDS / SF1 / RRA / 影片四种容器；四个坑的原因与修法在 <code>docs/TROUBLESHOOTING.md</code>。</li>
+    </ul>
+
+    <h2>法律声明</h2>
+    <p>仓库不包含任何游戏资源（无 <code>.RRA</code> / <code>.MID</code> / <code>.SBK</code> / <code>.sf2</code>，也没有渲染出的音频）。工具只对你自己合法持有的游戏文件做转换；Road Rash 及相关素材版权归 Electronic Arts，转换产物请勿分发。代码以 MIT 许可发布。</p>
+  </section>
+
+  <div class="gallery" id="gallery" style="grid-template-columns:minmax(0,640px)">
+    <figure class="shot">
+      <img src="../assets/projects/roadrush/launcher.png" alt="Road Rush Linux Launcher 主界面" loading="lazy" decoding="async" width="930" height="1058">
+      <figcaption>启动器主界面 · 游戏目录 / 运行环境 / 音乐版本 / 运行选项 / 日志</figcaption>
+    </figure>
+  </div>
+
+  <nav class="pager">
+    <a class="prev" href="neon-hyprland.html"><span>← 上一个</span><b>Neon · Hyprland Theme</b></a>
+    <a class="next" href="st7789.html"><span>下一个 →</span><b>GP2040-CE ST7789 彩屏支持</b></a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Fog的杂物间 · 由 Fog 手工堆放</span>
+      <span><a href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub</a>　·　<a href="../projects.html">项目</a>　·　<a href="../posts.html">文章</a>　·　<a href="../about.html">关于</a></span>
+    </div>
+    <p class="tiny">纯静态站点 · 无框架、无构建 · 托管于 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../js/site.js?v=1"></script>
+</body>
+</html>

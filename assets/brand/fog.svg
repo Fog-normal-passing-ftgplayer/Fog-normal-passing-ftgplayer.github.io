@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fog的杂物间">
+  <rect width="64" height="64" rx="15" fill="#14161a"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M16 22h32" stroke="#ffffff" stroke-width="5"/>
+    <path d="M22 32h22" stroke="#ffffff" stroke-width="5" opacity=".72"/>
+    <path d="M16 42h24" stroke="#6ea8ff" stroke-width="5"/>
+  </g>
+  <circle cx="46" cy="42" r="2.5" fill="#6ea8ff"/>
+</svg>

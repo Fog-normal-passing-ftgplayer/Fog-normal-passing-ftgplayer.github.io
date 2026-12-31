@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GP2040-CE ST7789 彩屏支持（已归档）· Fog的杂物间</title>
+<meta name="description" content="给 GP2040-CE 加上 ST7789 全彩屏幕驱动的修改版固件：彩虹猫屏保、自定义开机动画、可调文字颜色与取色器。已归档，后续方案见 GP-Combine。">
+<link rel="icon" href="../assets/brand/fog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css?v=1">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/brand/fog.svg" alt="" width="28" height="28">Fog的杂物间<small>~/closet</small></a>
+    <div class="navlinks">
+      <a href="../index.html">首页</a>
+      <a href="../projects.html" aria-current="page">项目</a>
+      <a href="../posts.html">文章</a>
+      <a href="../about.html">关于</a>
+      <a class="gh" href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="crumb" href="../projects.html">← 项目</a>
+
+  <header class="detail-head">
+    <div class="tags">
+      <span class="badge archived"><span class="dot"></span>已归档</span>
+      <span class="badge cat">固件</span>
+      <span class="badge plain">C++</span>
+      <span class="badge plain">★ 1</span>
+      <span class="badge plain">更新 2026-05-11</span>
+    </div>
+    <h1>GP2040-CE ST7789 彩屏支持</h1>
+    <p class="lede">给 GP2040-CE 加上 ST7789 全彩屏幕驱动的修改版固件——单色 OLED 实在太单调了。</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/Fog-normal-passing-ftgplayer/gp2040_cl_st7789versionfor_gp2040ce" target="_blank" rel="noopener">GitHub 仓库（存档）<span class="arrow">↗</span></a>
+      <a class="btn ghost" href="gp-combine.html">去看 GP-Combine →</a>
+    </div>
+  </header>
+
+  <div class="notice">
+    <span class="ico">!</span>
+    <div><b>已归档，不再维护。</b> 这是彩屏折腾的起点；后续的全彩滑动菜单、动态壁纸、无线和配置助手都做进了 <a href="gp-combine.html">GP-Combine</a>，新装机请直接去那边。</div>
+  </div>
+
+  <section class="prose">
+    <h2>改了什么</h2>
+    <ul>
+      <li>新增 <b>ST7789 SPI 彩屏驱动</b>（建议走 SPI1，SPI0 不行就换 SPI1）；</li>
+      <li>屏保换成彩虹猫（nyan cat）；</li>
+      <li>一个「极其酷炫」的开机动画（酷炫在哪得自己刷了看）；</li>
+      <li>文字颜色完全可自定义，配置界面里自带取色器调色盘。</li>
+    </ul>
+
+    <h2>推荐接线（树莓派 Pico · SPI1）</h2>
+    <p>新手建议先放弃引脚 10、11 上的按键，把它们重新分配到 15、21、22。请严格按官方引脚图接 SPI1 / SPI0 的 MOSI、SCK 等引脚，不要把 SPI1 的线接到 SPI0 的引脚上。</p>
+    <table>
+      <thead><tr><th>屏幕引脚</th><th>Pico 引脚</th></tr></thead>
+      <tbody>
+        <tr><td>GND</td><td>GND</td></tr>
+        <tr><td>VCC</td><td>3V3</td></tr>
+        <tr><td>SCK</td><td>GPIO 10</td></tr>
+        <tr><td>TX / MOSI / SDA</td><td>GPIO 11</td></tr>
+        <tr><td>RES</td><td>GPIO 14</td></tr>
+        <tr><td>DC</td><td>GPIO 26</td></tr>
+        <tr><td>CS</td><td>GPIO 27</td></tr>
+      </tbody>
+    </table>
+    <p class="note">其中 TX / MOSI / SDA 指的都是 MOSI（从 Pico 发出的数据脚）；如果 SPI0 不行，那就试试 SPI1。</p>
+  </section>
+
+  <nav class="pager">
+    <a class="prev" href="roadrush-launcher.html"><span>← 上一个</span><b>Road Rush 30th Linux Launcher</b></a>
+    <a class="next" href="wireless-edition.html"><span>下一个 →</span><b>GP2040 无线版</b></a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Fog的杂物间 · 由 Fog 手工堆放</span>
+      <span><a href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub</a>　·　<a href="../projects.html">项目</a>　·　<a href="../posts.html">文章</a>　·　<a href="../about.html">关于</a></span>
+    </div>
+    <p class="tiny">纯静态站点 · 无框架、无构建 · 托管于 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../js/site.js?v=1"></script>
+</body>
+</html>

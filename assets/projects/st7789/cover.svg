@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="GP2040-CE ST7789 彩屏支持（已归档）">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f131b"/><stop offset="1" stop-color="#161d2b"/>
+    </linearGradient>
+    <clipPath id="screen"><rect x="700" y="178" width="420" height="236" rx="10"/></clipPath>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#1c2433" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <g font-family="'JetBrains Mono','Noto Sans Mono CJK SC',ui-monospace,monospace">
+    <rect x="86" y="92" width="136" height="34" rx="17" fill="#252c3a"/>
+    <circle cx="108" cy="109" r="5" fill="#8b93a1"/>
+    <text x="122" y="114" font-size="16" fill="#aeb6c4" letter-spacing="1">已归档</text>
+    <text x="86" y="196" font-size="22" fill="#6ea8ff" letter-spacing="4">GP2040-CE · COLOR SCREEN MOD</text>
+    <text x="82" y="316" font-size="132" font-weight="800" fill="#ffffff" letter-spacing="-2">ST7789</text>
+    <text x="86" y="392" font-size="34" fill="#c7cfdc" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">给 GP2040-CE 加一块全彩屏幕</text>
+    <g font-size="19" fill="#7f8999">
+      <text x="86" y="484">SPI RGB 驱动 / 彩虹猫屏保</text>
+      <text x="86" y="516">自定义开机动画 / 文字取色器</text>
+    </g>
+    <text x="86" y="602" font-size="16" fill="#5c6677" letter-spacing="2">ARCHIVED · 后续方案见 GP-COMBINE</text>
+  </g>
+  <!-- ST7789 module -->
+  <rect x="676" y="152" width="468" height="320" rx="20" fill="#1a2230" stroke="#2a3548" stroke-width="2"/>
+  <g clip-path="url(#screen)">
+    <rect x="700" y="178" width="420" height="236" fill="#101522"/>
+    <g opacity=".95">
+      <rect x="700" y="196" width="420" height="24" fill="#ff3b5c"/>
+      <rect x="700" y="220" width="420" height="24" fill="#ff8a3d"/>
+      <rect x="700" y="244" width="420" height="24" fill="#ffd23d"/>
+      <rect x="700" y="268" width="420" height="24" fill="#4cd964"/>
+      <rect x="700" y="292" width="420" height="24" fill="#3da5ff"/>
+      <rect x="700" y="316" width="420" height="24" fill="#9b6bff"/>
+    </g>
+    <g fill="#101522">
+      <rect x="836" y="252" width="96" height="76" rx="10"/>
+      <rect x="824" y="238" width="30" height="30" rx="5"/>
+      <rect x="914" y="238" width="30" height="30" rx="5"/>
+      <rect x="828" y="328" width="26" height="18" rx="5"/>
+      <rect x="914" y="328" width="26" height="18" rx="5"/>
+      <rect x="944" y="318" width="46" height="12" rx="6"/>
+    </g>
+    <g fill="#ffd23d">
+      <rect x="858" y="266" width="10" height="10" rx="2"/>
+      <rect x="900" y="266" width="10" height="10" rx="2"/>
+    </g>
+    <rect x="880" y="288" width="8" height="8" rx="2" fill="#ff8a3d"/>
+    <rect x="876" y="304" width="16" height="6" rx="3" fill="#ff3b5c"/>
+  </g>
+  <g font-family="'JetBrains Mono',ui-monospace,monospace" font-size="16" fill="#6b7689">
+    <text x="700" y="518">MOSI · SCK · CS · DC · RST · BL</text>
+  </g>
+  <g stroke="#2f3b50" stroke-width="2" fill="none">
+    <path d="M676 540h468"/>
+  </g>
+</svg>

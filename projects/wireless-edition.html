@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GP2040 无线版（已归档）· Fog的杂物间</title>
+<meta name="description" content="GP2040-CE 的早期无线改造版固件（已停止维护，仓库保留作存档）。最新方案见 GP-Combine。">
+<link rel="icon" href="../assets/brand/fog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css?v=1">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/brand/fog.svg" alt="" width="28" height="28">Fog的杂物间<small>~/closet</small></a>
+    <div class="navlinks">
+      <a href="../index.html">首页</a>
+      <a href="../projects.html" aria-current="page">项目</a>
+      <a href="../posts.html">文章</a>
+      <a href="../about.html">关于</a>
+      <a class="gh" href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="crumb" href="../projects.html">← 项目</a>
+
+  <header class="detail-head">
+    <div class="tags">
+      <span class="badge archived"><span class="dot"></span>已归档</span>
+      <span class="badge cat">固件</span>
+      <span class="badge plain">C</span>
+      <span class="badge plain">★ 7</span>
+      <span class="badge plain">更新 2026-12-28</span>
+    </div>
+    <h1>GP2040 无线版</h1>
+    <p class="lede">在 GP2040-CE 上尝试无线化的第一版改造固件，也是 GP-Combine 的前身。</p>
+    <div class="actions">
+      <a class="btn ghost" href="https://github.com/Fog-normal-passing-ftgplayer/GP2040-wireless-edition-no-longer-supported" target="_blank" rel="noopener">GitHub 仓库（存档）<span class="arrow">↗</span></a>
+      <a class="btn" href="gp-combine.html">去看 GP-Combine →</a>
+    </div>
+  </header>
+
+  <div class="notice">
+    <span class="ico">!</span>
+    <div><b>已停止维护。</b> 仓库名里就写着 <code>no-longer-supported</code>，这边只作存档保留；后续所有无线与彩屏方案都在 <a href="gp-combine.html">GP-Combine</a>。</div>
+  </div>
+
+  <section class="prose">
+    <h2>它是什么</h2>
+    <p>这一版是在 GP2040-CE 源码上直接改出来的单芯无线尝试：在原有输入与灯效之外加入无线链路。它在社区里拿到了一点关注，也验证了「手柄不该被一根线拴住」这件事值得继续做。</p>
+
+    <h2>为什么归档</h2>
+    <p>后来方案换成了 <b>Pico + ESP32-S3 双芯架构</b>：输入、灯效、屏幕菜单、无线链路全部重做，屏幕也从单色换成了全彩，也就是现在的 <a href="gp-combine.html">GP-Combine</a>。旧方案不再更新，仓库保留作存档。</p>
+
+    <h2>还想用？</h2>
+    <p>直接装 <a href="gp-combine.html">GP-Combine</a>：全彩滑动菜单、GIF 动态壁纸、nRF24L01 无线与配置助手都在那边，而且仍在维护。想看这个项目长什么样，可以点开 <a href="gp-combine.html">GP-Combine 的页面</a> 或去 <a href="https://github.com/Fog-normal-passing-ftgplayer/GP-combine" target="_blank" rel="noopener">新仓库</a>。</p>
+  </section>
+
+  <nav class="pager">
+    <a class="prev" href="st7789.html"><span>← 上一个</span><b>GP2040-CE ST7789 彩屏支持</b></a>
+    <a class="next" href="../projects.html"><span>回到 →</span><b>全部项目</b></a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Fog的杂物间 · 由 Fog 手工堆放</span>
+      <span><a href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub</a>　·　<a href="../projects.html">项目</a>　·　<a href="../posts.html">文章</a>　·　<a href="../about.html">关于</a></span>
+    </div>
+    <p class="tiny">纯静态站点 · 无框架、无构建 · 托管于 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../js/site.js?v=1"></script>
+</body>
+</html>

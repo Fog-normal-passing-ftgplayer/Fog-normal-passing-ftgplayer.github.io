@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon · Hyprland Theme · Fog的杂物间</title>
+<meta name="description" content="Neon 是一套霓虹赛博风的 Hyprland 桌面主题：Caelestia 风格的 Lua 配置 + 自研 Quickshell 桌面层，含状态栏、媒体面板、控制中心、系统面板、通知与锁屏。">
+<link rel="icon" href="../assets/brand/fog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css?v=1">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/brand/fog.svg" alt="" width="28" height="28">Fog的杂物间<small>~/closet</small></a>
+    <div class="navlinks">
+      <a href="../index.html">首页</a>
+      <a href="../projects.html" aria-current="page">项目</a>
+      <a href="../posts.html">文章</a>
+      <a href="../about.html">关于</a>
+      <a class="gh" href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="crumb" href="../projects.html">← 项目</a>
+
+  <header class="detail-head">
+    <div class="tags">
+      <span class="badge active"><span class="dot"></span>维护中</span>
+      <span class="badge cat">桌面主题</span>
+      <span class="badge plain">QML</span>
+      <span class="badge plain">★ 0</span>
+      <span class="badge plain">更新 2026-12-30</span>
+    </div>
+    <h1>Neon · Hyprland Theme</h1>
+    <p class="lede">一套霓虹赛博风的 Hyprland 0.57 桌面主题：Caelestia 风格的 Lua 配置，加上一整套自己写的 Quickshell 桌面层。</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/Fog-normal-passing-ftgplayer/Neon-hyprland-theme" target="_blank" rel="noopener">GitHub 仓库 <span class="arrow">↗</span></a>
+      <a class="btn ghost" href="#gallery">看截图</a>
+    </div>
+  </header>
+
+  <section class="prose">
+    <p>整套主题围绕一个目标：把「能看见的东西」都做成霓虹味的。配置按 Hyprland 0.57 的 Lua 语法（<code>hl.*</code> 调度器）重写，桌面层全部是 QML，由一个 Quickshell 实例托管。</p>
+
+    <h2>桌面层（Quickshell / QML）</h2>
+    <ul>
+      <li><b>状态栏</b> <code>NeonBar.qml</code> —— 工作区徽章、Now Playing 胶囊（cava 实时频谱 + 呼吸环）、CPU / 内存 / 音量、天气图标与温度、更新数徽标、有线 / Wi-Fi / 断开状态、fcitx5 中英指示、通知铃铛、时钟；底部还有一条霓虹轨道流光脉冲。</li>
+      <li><b>媒体面板</b> <code>MediaPanel.qml</code> —— MPRIS 自动识别，封面、频谱、进度跳转、播放控制、音量。</li>
+      <li><b>控制中心</b> <code>ControlCenter.qml</code> —— 音量滑条、麦克风开关、快捷操作、通知历史。</li>
+      <li><b>系统面板</b> <code>SystemPanel.qml</code> —— Wi-Fi（扫描 / 连接 / 密码认证 / 开关）、蓝牙（开关 / 扫描 / 连接设备）、电源模式（性能 / 均衡 / 省电）三个标签页。</li>
+      <li><b>电源菜单</b> <code>SessionMenu.qml</code> —— 锁屏 / 注销 / 睡眠 / 重启 / 关机 / 返回。</li>
+      <li><b>通知弹窗</b> <code>NotificationPopups.qml</code> —— 直接作为 <code>org.freedesktop.Notifications</code> 守护进程接管系统通知。</li>
+    </ul>
+
+    <h2>配套</h2>
+    <p>fuzzel、foot、fastfetch 各有一套同色系的霓虹主题；另外还有 OSD、锁屏，以及基于 <code>grim</code> + <code>slurp</code> 的截图和 <code>gpu-screen-recorder</code> 录屏脚本。</p>
+
+    <h2>几点说明</h2>
+    <ul>
+      <li>配置是 Hyprland 0.57 的 Lua 语法，不适用于旧版 <code>hyprland.conf</code>。</li>
+      <li>Quickshell 建议 0.3.2 及以上；旧的 0.3.1 在 Qt 6.12 下会有兼容问题。</li>
+      <li>锁屏 / 息屏后若状态栏和壁纸消失，自带的 <code>neon-display-watch.sh</code> 会在约 15 秒内把 Quickshell 和壁纸层重新拉起来。</li>
+    </ul>
+  </section>
+
+  <div class="gallery" id="gallery">
+    <figure class="shot wide">
+      <img src="../assets/projects/neon/launcher.png" alt="NEON 桌面全景：状态栏、fuzzel 启动器、控制中心" loading="lazy" decoding="async" width="1280" height="720">
+      <figcaption>桌面全景 · 顶部状态栏、底部 fuzzel 启动器、右侧控制中心</figcaption>
+    </figure>
+    <figure class="shot wide">
+      <img src="../assets/projects/neon/bar.png" alt="NEON 状态栏特写" loading="lazy" decoding="async" width="870" height="68">
+      <figcaption>状态栏特写 · Now Playing 胶囊 + 资源占用 + 网络 / 输入法 / 时钟</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/projects/neon/system-panel.png" alt="NEON 系统面板：Wi-Fi / 蓝牙 / 电源" loading="lazy" decoding="async" width="630" height="975">
+      <figcaption>系统面板 · Wi-Fi / 蓝牙 / 电源模式三标签</figcaption>
+    </figure>
+  </div>
+
+  <nav class="pager">
+    <a class="prev" href="gp-combine.html"><span>← 上一个</span><b>GP-Combine</b></a>
+    <a class="next" href="roadrush-launcher.html"><span>下一个 →</span><b>Road Rush 30th Linux Launcher</b></a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Fog的杂物间 · 由 Fog 手工堆放</span>
+      <span><a href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub</a>　·　<a href="../projects.html">项目</a>　·　<a href="../posts.html">文章</a>　·　<a href="../about.html">关于</a></span>
+    </div>
+    <p class="tiny">纯静态站点 · 无框架、无构建 · 托管于 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../js/site.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GP-Combine 的屏幕截图，其实不是截出来的 · Fog的杂物间</title>
+<meta name="description" content="GP-Combine 图鉴里的 32 张截图和两段动画，是固件自己的渲染层在宿主机上跑出来的真实画面——同一份 .ino 源码，一行没改。">
+<link rel="icon" href="../assets/brand/fog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css?v=1">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/brand/fog.svg" alt="" width="28" height="28">Fog的杂物间<small>~/closet</small></a>
+    <div class="navlinks">
+      <a href="../index.html">首页</a>
+      <a href="../projects.html">项目</a>
+      <a href="../posts.html" aria-current="page">文章</a>
+      <a href="../about.html">关于</a>
+      <a class="gh" href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="article">
+    <header class="article-head">
+      <a class="back" href="../posts.html">← 文章</a>
+      <h1>GP-Combine 的屏幕截图，其实不是截出来的</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-30">2026-12-30</time>
+        <span>Fog</span>
+        <span>约 4 分钟</span>
+      </div>
+    </header>
+
+    <div class="prose">
+      <p>如果你打开 <a href="../projects/gp-combine.html">GP-Combine 的图鉴</a>，会看到三十多张界面截图和两段动画：滑动的菜单、滚动的选项、60 帧循环的动态壁纸，连状态栏文案和页面指示器都清清楚楚。</p>
+      <p>这些图没有一张是用相机对着真机拍出来的，也不是照着重画的。它们是固件的渲染层在电脑上跑出来的真实画面。</p>
+
+      <h2>为什么不用真机拍照</h2>
+      <p>一块 240×135 的小屏，相机拍出来总有反光、摩尔纹和色偏，放大看还糊；而且菜单有几十个子页，靠按键手工翻一遍既慢又容易漏。既然源码就在手里，不如让固件自己把画面吐出来。</p>
+
+      <h2>怎么做的</h2>
+      <ol>
+        <li>用 <code>arduino-cli</code> 编译两份固件（<code>esp32</code> 和 <code>esp32_170x320</code>），得到带自动函数原型的 <code>sketch/*.ino.cpp</code>。</li>
+        <li>在宿主机上用最小的平台垫片（Arduino / SPI / LittleFS / FreeRTOS / ESP-IDF SPI）编译同一份源码，把整屏 RGB565 帧缓冲 <code>lfb[]</code> 按确定性假时钟逐帧导出。</li>
+        <li>用脚本化的按键时间轴，走固件真实的 UART 输入帧解析路径（19 字节 INPUT 帧 + CRC16）——于是长按 S2、翻页、进子页、返回，全部由固件自己的状态机完成。</li>
+      </ol>
+
+      <h2>为什么页面里看到的就是真机</h2>
+      <p>因为 <code>.ino</code> 源码<b>零改动</b>。渲染、菜单布局、动画时序全部跑的是固件自己的代码，所以状态栏文案、页面指示器位置、翻页的缓出节奏，甚至 bug 都和真机一致（当然，bug 我们尽量修掉了）。</p>
+      <p>那两段动画 WebP 也是这么来的：严格按固件每帧 50ms 的节奏导出，所以网页里的播放速度和手柄上一样。</p>
+
+      <blockquote>图鉴里唯一「后期」的地方，是把 RGB565 帧缓冲写成 PNG，以及把帧序列封装成无损动画 WebP——16 色调色板的像素画用无损反而更小。</blockquote>
+
+      <p>以后改菜单，只要重新跑一遍导出脚本，页面上的图就会跟着更新。想看成品，去 <a href="../projects/gp-combine.html">GP-Combine 的页面</a> 逛一圈就知道了。</p>
+    </div>
+
+    <p class="article-end">— 完 —　<a href="../posts.html">回到文章列表</a>　·　<a href="../projects/gp-combine.html">看 GP-Combine 图鉴</a></p>
+
+    <nav class="pager">
+      <a class="prev" href="hello.html"><span>← 下一篇</span><b>开张：Fog的杂物间</b></a>
+      <span class="none">已经是最早一篇</span>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Fog的杂物间 · 由 Fog 手工堆放</span>
+      <span><a href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub</a>　·　<a href="../projects.html">项目</a>　·　<a href="../posts.html">文章</a>　·　<a href="../about.html">关于</a></span>
+    </div>
+    <p class="tiny">纯静态站点 · 无框架、无构建 · 托管于 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../js/site.js?v=1"></script>
+</body>
+</html>

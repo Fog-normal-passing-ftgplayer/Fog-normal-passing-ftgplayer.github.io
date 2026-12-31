@@ -1,4 +1,4 @@
-/* GP-Combine 展示站：把两套截图渲染成图鉴。
+/* GP-Combine 项目页：把两套截图渲染成图鉴（Fog的杂物间 → 项目 → GP-Combine）。
    图片命名来自仿真器的巡演脚本（.sim/tours/*.tour），加图只要在下面的 SHOTS 里补一条。 */
 
 const SHOTS = {
@@ -61,21 +61,21 @@ const _q = new URLSearchParams(location.search).get("res");
 let CUR = (s => (s === "240" || s === "320") ? s : "320")(_q);
 
 const $  = (s, r = document) => r.querySelector(s);
-const ASSET_V = "7";   // 资源版本号：改了素材就 +1，绕开 GitHub Pages 的 10 分钟缓存
-const asset = (res, name) => `assets/${res}/${name}.png?v=${ASSET_V}`;
+const ASSET_V = "8";   // 资源版本号：改了素材就 +1，绕开 GitHub Pages 的 10 分钟缓存
+const asset = (res, name) => `../assets/${res}/${name}.png?v=${ASSET_V}`;
 
 /* 生成一个可点击放大的图（rel 是 assets/<res>/ 下的相对路径） */
 function media(res, rel, caption, W, H, cls = "") {
   const fig = document.createElement("figure");
   fig.className = "shot " + cls;
   const img = document.createElement("img");
-  img.src = `assets/${res}/${rel}?v=${ASSET_V}`;
-  img.alt = caption || name;
+  img.src = `../assets/${res}/${rel}?v=${ASSET_V}`;
+  img.alt = caption || "";
   img.width = W;
   img.height = H;
   img.loading = "lazy";
   img.decoding = "async";
-  img.dataset.cap = caption || name;
+  img.dataset.cap = caption || name || "";
   fig.appendChild(img);
   if (caption) {
     const cap = document.createElement("figcaption");
@@ -116,7 +116,7 @@ function render(res) {
   for (const [sel, cap] of [["#hero-img", "主界面（动态壁纸）"], ["#wp-img", "主界面 · 动态壁纸"]]) {
     const el = $(sel);
     if (!el) continue;
-    el.src = `assets/${res}/anim/wallpaper.webp?v=${ASSET_V}`;
+    el.src = `../assets/${res}/anim/wallpaper.webp?v=${ASSET_V}`;
     el.width = cfg.w;
     el.height = cfg.h;
     el.alt = cap;

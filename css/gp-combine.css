@@ -26,7 +26,7 @@ body{
 body::before{
   content:"";
   position:fixed; inset:0;
-  background-image:url("assets/logo.webp");
+  background-image:url("../assets/logo.webp");
   background-repeat:repeat;
   background-size:min(46vw, 580px) auto;
   background-position:center center;

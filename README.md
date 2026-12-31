@@ -1,61 +1,72 @@
-# GP-Combine 展示站
+# Fog的杂物间
 
-GP-Combine 固件（基于 GP2040-CE 的双芯格斗手柄固件）的彩色屏幕菜单图鉴。
+Fog 的个人博客 —— 固件、桌面主题、老游戏启动器，还有一堆没地方放的折腾记录。
 
-## 内容
+纯静态站点：HTML + CSS + 原生 JS，无框架、无构建、无外部依赖，直接托管在 GitHub Pages。
 
-- **滑动菜单**：7 个页面（设置 / 电池 / 灯光 / 背景 / 休眠 / 无线 / 小游戏）及其全部选项列表
-- **动态壁纸**：GIF 作主界面背景
-- 两套分辨率可切换：`240 × 135`（横屏版）与 `170 × 320`（竖屏版）
-- 深链：`?res=240` / `?res=320`
+## 结构
 
-### 动画素材（`assets/<res>/anim/`）
+```
+index.html                    首页：招牌、精选项目、最近文章、全部项目、关于
+projects.html                 项目总览：卡片网格 + 按分类筛选
+projects/
+  gp-combine.html             GP-Combine 彩屏菜单图鉴（240×135 / 170×320 双分辨率 + 动画）
+  neon-hyprland.html          Neon · Hyprland Theme
+  roadrush-launcher.html      Road Rush 30th Linux Launcher
+  st7789.html                 GP2040-CE ST7789 彩屏支持（已归档）
+  wireless-edition.html       GP2040 无线版（已归档）
+posts.html                    文章列表
+posts/
+  hello.html                  开张：Fog的杂物间
+  gp-combine-render.html      GP-Combine 的屏幕截图，其实不是截出来的
+about.html                    关于
+data/projects.js              全站项目数据（唯一来源）
+js/projects.js                渲染项目卡片 / 筛选 / 首页清单
+js/site.js                    灯箱 + 图片缺失兜底
+js/gp-combine.js              GP-Combine 图鉴的渲染与分辨率切换
+css/site.css                  全站公共样式
+css/gp-combine.css            GP-Combine 图鉴专用样式
+assets/                       截图、动画、封面与品牌标记
+```
 
-| 文件 | 内容 | 体积 |
-|---|---|---|
-| `page_slide.webp` | 按 ← → 切页的整屏横滑（280ms 缓出 + 尾部停顿便于循环） | ~10 KB |
-| `wallpaper.webp` | 动态壁纸的完整 60 帧 / 3 秒循环（20fps） | 523 KB / 794 KB |
+## 本地预览
 
-都是**动画 WebP**（真彩、`<img>` 直接播），不是 GIF 也不是视频。用**无损**编码：
-16 色调色板的像素画无损反而比有损更小，而且不会有压缩伪影。
+```bash
+python3 -m http.server 8000
+# 打开 http://localhost:8000/
+```
+
+## 加一个新项目
+
+1. 在 `data/projects.js` 里补一条记录（`id / name / cat / status / lang / stars / updated / href / repo / cover / desc` 等）。
+2. 复制 `projects/neon-hyprland.html` 当模板，改标题、正文、截图和上下篇链接。
+3. 首页「所有项目」、`projects.html` 的卡片与筛选会自动带上它；首页「全部 N 个」这类静态数字顺手改一下。
+
+分类标签在 `data/projects.js` 的 `PROJECT_CATS` 里；`status: "archived"` 会显示成灰色的「已归档」徽章。
+
+## 加一篇文章
+
+1. 复制 `posts/hello.html`，改标题、日期、正文。
+2. 在 `posts.html` 和 `index.html` 的「最近写的」里各加一条链接。
+3. 改一下上一篇 / 下一篇的 `<nav class="pager">`。
 
 ## 部署（GitHub Pages）
 
-纯静态、无构建步骤。任选一种：
+推到 `main` 分支即可，Pages 来源选 `Deploy from a branch` / `main` / `/ (root)`；根目录的 `.nojekyll` 保留，让 `assets/` 等目录原样发布。
 
-1. **独立仓库（推荐）**：新建仓库 → 把本目录内容推到 `main` → Settings → Pages → Source 选 `Deploy from a branch` / `main` / `/ (root)`
-2. **gh-pages 分支**：推到主仓库的 `gh-pages` 分支
+## GP-Combine 图鉴的素材说明
 
-注意主仓库 `.git` 已 300MB+，**不要把本站放进主仓库靠 Pages 构建**，会拖慢甚至失败。
+`assets/240`、`assets/320` 下的图片**不是截图工具抓的，也不是重画的**，是固件渲染层在宿主机上跑出来的真实画面：用 `arduino-cli` 编译两份固件拿到带函数原型的 `sketch/*.ino.cpp`，宿主机用最小平台垫片编译同一份源码，把整屏 RGB565 帧缓冲 `lfb[]` 按确定性假时钟逐帧导出；按键时间轴走固件真实的 UART 输入帧解析路径（19 字节 INPUT 帧 + CRC16），所以页面里的菜单行为和真机一致。图鉴里的 `assets/<res>/anim/*.webp` 是动画 WebP（无损），按每帧 50ms 导出。
 
-## 截图是怎么来的
+图片按名字引用，增删图片改 `js/gp-combine.js` 顶部的 `SHOTS` 配置即可，不用动 HTML/CSS。改了素材记得把 `ASSET_V` 和页面里的 `?v=` 一起 +1，绕开 GitHub Pages 的缓存。
 
-`assets/` 下的图片**不是截图工具抓的，也不是重画的**，是固件渲染层在电脑上跑出来的真实画面：
+## 素材来源
 
-1. 用 `arduino-cli` 编译两份固件（`esp32` / `esp32_170x320`），拿到带自动函数原型的 `sketch/*.ino.cpp`
-2. 宿主机用最小平台垫片（Arduino / SPI / LittleFS / FreeRTOS / ESP-IDF SPI）编译同一份源码，
-   把 `lfb[]`（整屏 RGB565 帧缓冲）按确定性假时钟逐帧导出
-3. 脚本化按键时间轴走固件真实的 UART 输入帧解析路径（19 字节 INPUT 帧 + CRC16），
-   于是长按 S2、翻页、进子页、返回全是固件自己的状态机
-
-因为 `.ino` 源码零改动，**页面里看到的菜单行为与真机一致**（包括状态栏文案、页面指示器位置）。
-
-## 加图 / 换图
-
-图片按名字引用，命名来自仿真器的巡演脚本：
-
-```
-assets/240/*.png   240×135  15 张
-assets/320/*.png   170×320  17 张
-home_wallpaper      主界面（动态壁纸）
-page_01..07_<名字>  各页封面
-opt_<分区>          各页的选项列表
-setting_sections    设置页的分区选择
-nes_list            小游戏 ROM 列表
-```
-
-要增删，改 `app.js` 顶部的 `SHOTS` 配置即可，不用动 HTML/CSS。
+- `assets/projects/neon/*`：取自 `Neon-hyprland-theme` 仓库的 `screenshots/`
+- `assets/projects/roadrush/*`：取自 `Roadrush-30th-Linux-launcher` 仓库的 `docs/screenshot.png` 与 `assets/roadrush.svg`
+- `assets/projects/{st7789,wireless-edition}/cover.svg`、`assets/projects/roadrush/cover.svg`、`assets/brand/fog.svg`：本站绘制的封面与标记
 
 ## 许可
 
-本站展示的固件以 **GPL-3.0** 发布；页面上只放截图与源码链接，不分发固件二进制。
+- GP-Combine 固件以 **GPL-3.0** 发布；页面上只放截图与源码链接，不分发固件二进制。
+- 其余项目见各自仓库。
