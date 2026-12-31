@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Midnight Beast</title>
+  <script type="module" crossorigin src="./assets/index-1DJY9wse.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- 加载画面：白底 + 标题 LOGO + 加载条 + 黑字免责声明。
+       LOGO 地址与 configs/assets.json 的 title_logo 保持一致（断言会逐字比对）。 -->
+  <div id="loading">
+    <div class="loading-panel">
+      <img
+        class="loading-logo"
+        src="prodqq/upload/20972/20261202/8686244d-a420-45d3-a844-b773594fe408.png"
+        alt="MIDNIGHT BEAST"
+      />
+      <div class="loading-bar"><div id="loading-bar-fill" class="loading-bar-fill"></div></div>
+      <div id="loading-percent" class="loading-percent">0%</div>
+      <div class="loading-disclaimer">该游戏为架空世界观，本游戏包含暴力、血腥、暗杀及犯罪题材描写。</div>
+    </div>
+    <!-- 启动失败时 main.ts 会把错误写进这里；正常加载时它是空的。 -->
+    <div class="loading-label"></div>
+  </div>
+
+  <!-- 进主界面前的癫痫警告：加载结束、确认后黑场淡入主菜单。 -->
+  <div id="warning" aria-hidden="true">
+    <div class="warning-panel">
+      <div class="warning-title">⚠️ 光敏性癫痫警告</div>
+      <p class="warning-body">本游戏包含强烈的灯光闪烁、频闪画面及高对比度色彩交替。</p>
+      <p class="warning-body">极小部分玩家在观看特定闪光或图形时，可能会引发癫痫发作。如果您或您的家人有癫痫病史，请在游玩前咨询医生。</p>
+      <p class="warning-body">如果您在游玩过程中出现头晕、视力模糊、眼部或面部抽搐、肢体失控、意识混乱或短暂失去意识等症状，请立即停止游戏并就医。</p>
+      <p class="warning-body">建议在光线充足的房间内游玩，并适当降低屏幕亮度或调低游戏内的光效强度。</p>
+      <button type="button" id="warning-ack" class="warning-ack">我已了解，继续</button>
+    </div>
+  </div>
+
+  <script>globalThis.__loadState = { state: "loading", progress: 0 };</script>
+</body>
+</html>

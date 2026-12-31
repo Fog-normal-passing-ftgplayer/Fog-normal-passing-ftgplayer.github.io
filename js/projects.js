@@ -119,6 +119,32 @@
         : "");
   }
 
+  /* ---------- 首页「Fog的游戏栏目」 ---------- */
+  var gamesBox = document.getElementById("home-games");
+  if (gamesBox) {
+    var playable = P.filter(function (p) { return p.play; });
+    gamesBox.innerHTML = playable.map(function (p) {
+      return (
+        '<article class="gcard">' +
+          '<a class="gcard-cover" href="' + esc(p.play) + '" aria-label="开始游玩 ' + esc(p.name) + '">' +
+            '<img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || p.name) + '" decoding="async" width="640" height="360">' +
+            '<span class="gcard-play">▶ 开始游玩</span>' +
+          "</a>" +
+          '<div class="gcard-body">' +
+            '<div class="tags">' + badgeCat(p) + badgeStatus(p) + "</div>" +
+            "<h3>" + esc(p.name) + "</h3>" +
+            (p.intro ? '<p class="gcard-intro">' + esc(p.intro) + "</p>" : "") +
+            '<p class="gcard-desc">' + esc(p.desc) + "</p>" +
+            '<div class="gcard-act">' +
+              '<a class="btn" href="' + esc(p.play) + '">开始游玩 <span class="arrow">→</span></a>' +
+              '<a class="btn ghost" href="' + esc(p.href) + '">游戏介绍</a>' +
+            "</div>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
   var allBox = document.getElementById("home-all");
   if (allBox) allBox.innerHTML = listHTML();
 

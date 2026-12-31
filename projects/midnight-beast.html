@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Beast · 自制游戏 · Fog的杂物间</title>
+<meta name="description" content="Midnight Beast —— Fog 从高中时开始构思世界观的俯视角霓虹动作射击游戏，原为游点灵参赛作品，现在直接在浏览器里玩。">
+<link rel="icon" href="../assets/brand/fog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css?v=6">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/brand/fog.svg" alt="" width="28" height="28">Fog的杂物间<small>~/closet</small></a>
+    <div class="navlinks">
+      <a href="../index.html">首页</a>
+      <a href="../projects.html" aria-current="page">项目</a>
+      <a href="../posts.html">文章</a>
+      <a href="../about.html">关于</a>
+      <a class="gh" href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <a class="crumb" href="../projects.html">← 项目</a>
+
+  <header class="detail-head">
+    <div class="tags">
+      <span class="badge active"><span class="dot"></span>可游玩</span>
+      <span class="badge cat">自制游戏</span>
+      <span class="badge plain">TypeScript</span>
+      <span class="badge plain">Phaser 3</span>
+      <span class="badge plain">更新 2026-12-15</span>
+    </div>
+    <h1>Midnight Beast</h1>
+    <p class="lede">这个游戏的世界观从我高中时候就开始构思了，本来是游点灵一百万奖金大赛的参赛作品，谁知道这帮老牧师搞出那些事，所以直接传到我的博客上供大伙游玩了</p>
+    <div class="actions">
+      <a class="btn" href="../games/midnight-beast/index.html">开始游玩 <span class="arrow">→</span></a>
+      <a class="btn ghost" href="#howto">操作说明</a>
+      <a class="btn ghost" href="#story">游戏介绍</a>
+    </div>
+  </header>
+
+  <figure class="shot" style="margin-top:28px">
+    <a href="../games/midnight-beast/index.html"><img src="../assets/projects/midnight-beast/cover.webp" alt="Midnight Beast 主菜单：合成波霓虹夜景、棕榈剪影与标题 LOGO" width="1280" height="720"></a>
+    <figcaption>主菜单 · 合成波日落、城市剪影与标题 MIDNIGHT BEAST</figcaption>
+  </figure>
+
+  <section class="prose" id="story">
+    <h2>关于这个游戏</h2>
+    <p><b>Midnight Beast</b> 是一款 2D 俯视角快节奏动作射击游戏，玩法框架参照《迈阿密热线》：单点入场、短促高强度的房间清剿，走位和出手顺序就是全部决策。复古像素配高对比霓虹色，场景地面压暗、墙体与可交互物件用亮色描边。</p>
+    <p>项目由 Phaser 3 + TypeScript 写成，原本发布在游点灵平台，现在把导出的成品直接搬到了这间杂物间——不用下载、不用装模拟器，点上面的「开始游玩」就能在浏览器里跑。</p>
+
+    <h2>怎么玩</h2>
+    <ul>
+      <li><b>一次命中即死</b> —— 玩家和敌人都是挨一下就没，容错极低，死了立刻重置本层，鼓励反复重试找更快的路线。</li>
+      <li><b>近战处决</b> —— 空手或持近战武器时，只要武器扫过敌人即可一击放倒；枪托和拳头也算。</li>
+      <li><b>枪械靠捡</b> —— 只用关卡里拾取的武器，弹药有限、射速快，打空了就只剩拳头。</li>
+      <li><b>投掷控场</b> —— 把手上武器平着甩出去，命中是击晕（约 2 秒）而不是击杀，用来脱身或补枪前控场。</li>
+      <li><b>会巡逻也会呼叫支援</b> —— 近战敌人拿球棒直接冲脸，远程敌人会先举枪再开火；同区域的人被惊动会叫来同伴。</li>
+      <li><b>三层楼战役 + 教学关</b> —— 主菜单「从头开始」先进入骑士团战术训练场，四段训练结束后才进战役：第一层酒店、第二层餐厅、第三层室内公园，每层清场后从楼梯上到下一层。</li>
+    </ul>
+
+    <h2 id="howto">操作</h2>
+    <div class="table-wrap">
+<table>
+      <thead><tr><th>按键</th><th>动作</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键</td><td>八向移动</td></tr>
+        <tr><td>鼠标移动</td><td>控制准星（自由瞄准）</td></tr>
+        <tr><td>鼠标左键</td><td>开枪 / 持近战武器时挥击 / 空手时出拳</td></tr>
+        <tr><td>鼠标右键</td><td>附近有武器就拾取，手上已有武器则投掷</td></tr>
+        <tr><td>鼠标中键</td><td>锁定准星上的敌人，自动吸附瞄准</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td>镜头朝准星方向拉远观察，松开回位</td></tr>
+        <tr><td><kbd>空格</kbd></td><td>近战</td></tr>
+        <tr><td><kbd>E</kbd></td><td>开门 / 拾取</td></tr>
+        <tr><td><kbd>Q</kbd></td><td>投掷</td></tr>
+        <tr><td><kbd>R</kbd></td><td>重开本层</td></tr>
+      </tbody>
+    </table>
+</div>
+    <p>游戏里主菜单也有「操作说明」页；教学关里教官会逐句讲解每一段训练目标，按 <kbd>E</kbd> / <kbd>空格</kbd> / 点击推进对话。</p>
+
+    <h2>游玩提示</h2>
+    <ul>
+      <li>需要键盘和鼠标，建议横屏 / 桌面浏览器；手机也能点触屏控件，但体验不如键鼠。</li>
+      <li>首次进入会弹<b>光敏性癫痫警告</b>，确认后黑场淡入主菜单；游戏含闪烁与高对比频闪画面，请酌情游玩。</li>
+      <li>浏览器限制自动播放音频，在主菜单点一下或按任意键后才会响起音乐。</li>
+      <li>存档（最好成绩等）保存在浏览器本地存储里，换浏览器或清缓存会丢。</li>
+      <li>第一次玩建议直接选「从头开始」，跟着教学关熟悉移动、近战、射击和投掷。</li>
+    </ul>
+  </section>
+
+  <nav class="pager">
+    <a class="prev" href="wireless-edition.html"><span>← 上一个</span><b>GP2040 无线版</b></a>
+    <a class="next" href="../projects.html"><span>回到 →</span><b>全部项目</b></a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Fog的杂物间 · 由 Fog 手工堆放</span>
+      <span><a href="https://github.com/Fog-normal-passing-ftgplayer" target="_blank" rel="noopener">GitHub</a>　·　<a href="../projects.html">项目</a>　·　<a href="../posts.html">文章</a>　·　<a href="../about.html">关于</a></span>
+    </div>
+    <p class="tiny">游戏为个人原创作品，游玩过程与存档均在浏览器本地完成。</p>
+  </div>
+</footer>
+
+<script src="../js/site.js?v=2"></script>
+</body>
+</html>

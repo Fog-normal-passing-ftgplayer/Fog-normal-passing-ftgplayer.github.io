@@ -129,6 +129,26 @@ window.PROJECTS = [
     featured: false,
     tagline: "早期的 GP2040-CE 无线改造版，已停止维护",
     desc: "在 GP2040-CE 上尝试无线化的第一版方案。仓库名已经写明了结局，后续全部并入 GP-Combine。"
+  },
+  {
+    id: "midnight-beast",
+    name: "Midnight Beast",
+    cat: "own",
+    catLabel: "自制游戏",
+    status: "active",
+    statusLabel: "可游玩",
+    lang: "TypeScript",
+    stars: 0,
+    updated: "2026-12-15",
+    href: "projects/midnight-beast.html",
+    play: "games/midnight-beast/index.html",   // 有 play 的项目会出现在首页「Fog的游戏栏目」，按钮直达游戏
+    cover: "assets/projects/midnight-beast/cover.webp",
+    coverClass: "",
+    coverAlt: "Midnight Beast 主菜单：合成波霓虹夜景、棕榈剪影与标题 LOGO",
+    featured: false,
+    tagline: "高中时就开始构思世界观的俯视角霓虹动作射击游戏",
+    intro: "这个游戏的世界观从我高中时候就开始构思了，本来是游点灵一百万奖金大赛的参赛作品，谁知道这帮老牧师搞出那些事，所以直接传到我的博客上供大伙游玩了",
+    desc: "俯视角快节奏动作射击：单点入场、短促清剿，酒店 / 餐厅 / 室内公园三层楼一路打上去。世界观从高中构思到现在，游点灵参赛作品，现在直接在浏览器里玩。"
   }
 ];
 
@@ -137,5 +157,6 @@ window.PROJECT_CATS = [
   { id: "all", label: "全部" },
   { id: "firmware", label: "固件" },
   { id: "desktop", label: "桌面主题" },
-  { id: "game", label: "游戏工具" }
+  { id: "game", label: "游戏工具" },
+  { id: "own", label: "自制游戏" }
 ];

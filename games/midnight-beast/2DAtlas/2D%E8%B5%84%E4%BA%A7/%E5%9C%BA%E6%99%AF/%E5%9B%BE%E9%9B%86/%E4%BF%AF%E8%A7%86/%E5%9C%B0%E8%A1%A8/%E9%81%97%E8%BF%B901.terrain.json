@@ -1,0 +1,4094 @@
+{
+  "format": "tilemap-studio-terrain",
+  "version": 2,
+  "name": "遗迹01",
+  "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+  "tilewidth": 32,
+  "tileheight": 32,
+  "columns": 12,
+  "rows": 9,
+  "gridOrientation": "orthogonal",
+  "gridWidth": 32,
+  "gridHeight": 32,
+  "offsetX": 0,
+  "offsetY": 0,
+  "props": [
+    {
+      "id": "P47f2b06",
+      "name": "风化长条石板",
+      "col": 6,
+      "row": 0,
+      "w": 1,
+      "h": 1,
+      "group": "遗迹地面细节",
+      "use": "浅灰石板带纵向风化纹理，适合残破道路中局部替换整洁石板。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Pc5cf31f",
+      "name": "斜向深划痕石板",
+      "col": 6,
+      "row": 1,
+      "w": 1,
+      "h": 1,
+      "group": "遗迹地面细节",
+      "use": "石板上有数条平行斜痕，适合战斗遗迹或磨损地面。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Pb7e8301",
+      "name": "方形检修盖石板",
+      "col": 6,
+      "row": 2,
+      "w": 1,
+      "h": 1,
+      "group": "遗迹地面细节",
+      "use": "石板中央有小方框凹槽，适合遗迹通道的装饰盖板，不默认带机关逻辑。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Pe8127a0",
+      "name": "风化石阶",
+      "col": 6,
+      "row": 3,
+      "w": 1,
+      "h": 2,
+      "group": "楼梯",
+      "use": "完整1×2苔色灰石阶，上端朝画面上方，适合遗迹草地与高台之间的入口。"
+    },
+    {
+      "id": "Pce55776",
+      "name": "断裂石柱群",
+      "col": 10,
+      "row": 3,
+      "w": 2,
+      "h": 2,
+      "group": "残墙与石柱",
+      "use": "完整2×2高低不齐的方石柱，作为遗迹残垣整件摆放，别当四块完整地板。"
+    },
+    {
+      "id": "P913dae8",
+      "name": "残墙左端压顶",
+      "col": 6,
+      "row": 5,
+      "w": 1,
+      "h": 1,
+      "group": "残墙与石柱",
+      "use": "墙顶左侧露出草地缺口，向右接残墙右端压顶可形成矮墙端部。"
+    },
+    {
+      "id": "Pa2c45fb",
+      "name": "残墙右端压顶",
+      "col": 7,
+      "row": 5,
+      "w": 1,
+      "h": 1,
+      "group": "残墙与石柱",
+      "use": "墙顶右侧露出草地缺口，放在矮墙右端，与左端压顶成对使用。"
+    },
+    {
+      "id": "P5fb888d",
+      "name": "矮石柱连墙",
+      "col": 8,
+      "row": 5,
+      "w": 1,
+      "h": 1,
+      "group": "残墙与石柱",
+      "use": "两侧低石柱夹着矮墙段，适合短墙或庭院边界。"
+    },
+    {
+      "id": "Pd2fe008",
+      "name": "独立高石柱左段",
+      "col": 9,
+      "row": 5,
+      "w": 1,
+      "h": 1,
+      "group": "残墙与石柱",
+      "use": "左侧为高石柱、右侧接矮墙，适合断墙开口左侧的立柱。"
+    },
+    {
+      "id": "P26dd955",
+      "name": "直线矮石墙",
+      "col": 10,
+      "row": 5,
+      "w": 1,
+      "h": 1,
+      "group": "残墙与石柱",
+      "use": "平整横向矮墙段，可沿水平方向重复连接左右石柱。"
+    },
+    {
+      "id": "P8ed9b20",
+      "name": "独立高石柱右段",
+      "col": 11,
+      "row": 5,
+      "w": 1,
+      "h": 1,
+      "group": "残墙与石柱",
+      "use": "右侧为高石柱、左侧接矮墙，适合断墙开口右侧的立柱。"
+    },
+    {
+      "id": "Pdb3a66d",
+      "name": "方石环形铺地",
+      "col": 6,
+      "row": 6,
+      "w": 2,
+      "h": 3,
+      "group": "石板铺地",
+      "use": "完整2×3方石排列，中心留草地；整片重复或作为遗迹庭院的装饰铺地。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Pbd7aeec",
+      "name": "单块方形踏石",
+      "col": 8,
+      "row": 6,
+      "w": 1,
+      "h": 1,
+      "group": "石板铺地",
+      "use": "草地中的单块浅灰方石，适合稀疏支路或较窄通道。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "P027168f",
+      "name": "双排方石铺地",
+      "col": 9,
+      "row": 6,
+      "w": 3,
+      "h": 2,
+      "group": "石板铺地",
+      "use": "完整3×2双排方石路面，适合横向遗迹道路，保持两排对齐铺设。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Pa972e66",
+      "name": "缺角方石踏石",
+      "col": 8,
+      "row": 7,
+      "w": 1,
+      "h": 1,
+      "group": "石板铺地",
+      "use": "浅灰方石一角缺损，适合与完整踏石交替表现老化。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "P17e40d6",
+      "name": "双块竖排踏石",
+      "col": 8,
+      "row": 8,
+      "w": 1,
+      "h": 1,
+      "group": "石板铺地",
+      "use": "两块方石沿竖向排列在草地上，适合纵向小径的短连接。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "P598eff1",
+      "name": "四块整齐方砖",
+      "col": 9,
+      "row": 8,
+      "w": 1,
+      "h": 1,
+      "group": "石板铺地",
+      "use": "一格内有四块规则小方砖，可重复形成较密的人工地面。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Pf2acdeb",
+      "name": "细孔方砖拼片",
+      "col": 10,
+      "row": 8,
+      "w": 1,
+      "h": 1,
+      "group": "石板铺地",
+      "use": "方砖表面有细小孔点，适合旧石路中的磨损变体。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "Pd5c1b09",
+      "name": "裂角方砖拼片",
+      "col": 11,
+      "row": 8,
+      "w": 1,
+      "h": 1,
+      "group": "石板铺地",
+      "use": "方砖角部带明显碎裂和草缝，适合道路末端或荒废区域。",
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      },
+      "anchor": [
+        0,
+        0
+      ]
+    }
+  ],
+  "wangsets": [
+    {
+      "name": "遗迹草地地表",
+      "type": "corner",
+      "tile": 0,
+      "colors": [
+        {
+          "name": "遗迹草地",
+          "color": "#72751b",
+          "probability": 1,
+          "tile": 0
+        },
+        {
+          "name": "石砖铺地",
+          "color": "#72751b",
+          "probability": 1,
+          "tile": 14
+        },
+        {
+          "name": "风化石板",
+          "color": "#72751b",
+          "probability": 1,
+          "tile": 50
+        },
+        {
+          "name": "泥土",
+          "color": "#72751b",
+          "probability": 1,
+          "tile": 86
+        }
+      ],
+      "wangtiles": [
+        {
+          "tileid": 0,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 1,
+          "wangid": [
+            0,
+            1,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 2,
+          "wangid": [
+            0,
+            1,
+            0,
+            2,
+            0,
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 3,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 4,
+          "wangid": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 5,
+          "wangid": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 12,
+          "wangid": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 13,
+          "wangid": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 14,
+          "wangid": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 15,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 16,
+          "wangid": [
+            0,
+            1,
+            0,
+            2,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 17,
+          "wangid": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 24,
+          "wangid": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 25,
+          "wangid": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 26,
+          "wangid": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 27,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 28,
+          "wangid": [
+            0,
+            1,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "tileid": 29,
+          "wangid": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 36,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 37,
+          "wangid": [
+            0,
+            1,
+            0,
+            3,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 38,
+          "wangid": [
+            0,
+            1,
+            0,
+            3,
+            0,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 39,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 40,
+          "wangid": [
+            0,
+            3,
+            0,
+            1,
+            0,
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 41,
+          "wangid": [
+            0,
+            3,
+            0,
+            3,
+            0,
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 48,
+          "wangid": [
+            0,
+            3,
+            0,
+            3,
+            0,
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 49,
+          "wangid": [
+            0,
+            3,
+            0,
+            3,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 50,
+          "wangid": [
+            0,
+            3,
+            0,
+            3,
+            0,
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 51,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 52,
+          "wangid": [
+            0,
+            1,
+            0,
+            3,
+            0,
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 53,
+          "wangid": [
+            0,
+            3,
+            0,
+            3,
+            0,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 60,
+          "wangid": [
+            0,
+            3,
+            0,
+            3,
+            0,
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 61,
+          "wangid": [
+            0,
+            3,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 62,
+          "wangid": [
+            0,
+            3,
+            0,
+            1,
+            0,
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 63,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 64,
+          "wangid": [
+            0,
+            1,
+            0,
+            3,
+            0,
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "tileid": 65,
+          "wangid": [
+            0,
+            3,
+            0,
+            1,
+            0,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 72,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 73,
+          "wangid": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 74,
+          "wangid": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 75,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 76,
+          "wangid": [
+            0,
+            4,
+            0,
+            1,
+            0,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 77,
+          "wangid": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            1,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 84,
+          "wangid": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 85,
+          "wangid": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 86,
+          "wangid": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 87,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 88,
+          "wangid": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 89,
+          "wangid": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 96,
+          "wangid": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 97,
+          "wangid": [
+            0,
+            4,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 98,
+          "wangid": [
+            0,
+            4,
+            0,
+            1,
+            0,
+            1,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 99,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 100,
+          "wangid": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            1,
+            0,
+            4
+          ]
+        },
+        {
+          "tileid": 101,
+          "wangid": [
+            0,
+            4,
+            0,
+            1,
+            0,
+            4,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "高台轮廓",
+      "type": "corner",
+      "tile": 20,
+      "colors": [
+        {
+          "name": "遗迹草地高台顶面",
+          "color": "#72751b",
+          "probability": 1,
+          "tile": 20
+        }
+      ],
+      "wangtiles": [
+        {
+          "tileid": 32,
+          "wangid": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 33,
+          "wangid": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 21,
+          "wangid": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 9,
+          "wangid": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "tileid": 8,
+          "wangid": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "tileid": 7,
+          "wangid": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tileid": 19,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tileid": 20,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 31,
+          "wangid": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tileid": 10,
+          "wangid": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 11,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 23,
+          "wangid": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "tileid": 22,
+          "wangid": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 34,
+          "wangid": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "tileid": 35,
+          "wangid": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": [],
+  "tiles": [
+    {
+      "id": 12,
+      "probability": 0.1
+    },
+    {
+      "id": 24,
+      "probability": 0.1,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 36,
+      "probability": 0.1,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 48,
+      "probability": 0.1,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 60,
+      "probability": 0.1,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 72,
+      "probability": 0.1,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 84,
+      "probability": 0.1
+    },
+    {
+      "id": 96,
+      "probability": 0.1,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 0,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 1,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 2,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 3,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 4,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 5,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 13,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 14,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 15,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 16,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 17,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 25,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 26,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 27,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 28,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 29,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 37,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 38,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 39,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 40,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 41,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 49,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 50,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 51,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 52,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 53,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 61,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 62,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 63,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 64,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 65,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 73,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 74,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 75,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 76,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 77,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 85,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 86,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 87,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 88,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 89,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 97,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 98,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 99,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 100,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    },
+    {
+      "id": 101,
+      "objectgroup": {
+        "type": "objectgroup",
+        "objects": []
+      }
+    }
+  ],
+  "automapping": {
+    "version": 1,
+    "enabled": true,
+    "label": "自动补崖壁",
+    "maps": [
+      {
+        "type": "map",
+        "version": "1.10",
+        "tiledversion": "1.10.2",
+        "orientation": "orthogonal",
+        "renderorder": "right-down",
+        "infinite": false,
+        "width": 3,
+        "height": 9,
+        "tilewidth": 32,
+        "tileheight": 32,
+        "tilesets": [
+          {
+            "firstgid": 1,
+            "name": "遗迹01",
+            "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+            "tilewidth": 32,
+            "tileheight": 32,
+            "columns": 12,
+            "tilecount": 108,
+            "imagewidth": 384,
+            "imageheight": 288
+          },
+          {
+            "firstgid": 109,
+            "name": "Automapping Rules",
+            "tilewidth": 32,
+            "tileheight": 32,
+            "columns": 0,
+            "tilecount": 2,
+            "tiles": [
+              {
+                "id": 0,
+                "properties": [
+                  {
+                    "name": "MatchType",
+                    "type": "string",
+                    "value": "Empty"
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "properties": [
+                  {
+                    "name": "MatchType",
+                    "type": "string",
+                    "value": "NonEmpty"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "layers": [
+          {
+            "type": "tilelayer",
+            "id": 1,
+            "name": "input_地形",
+            "width": 3,
+            "height": 9,
+            "data": [
+              109,
+              0,
+              110,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "tilelayer",
+            "id": 2,
+            "name": "output_崖壁（自动）",
+            "width": 3,
+            "height": 9,
+            "data": [
+              0,
+              0,
+              0,
+              109,
+              0,
+              109,
+              109,
+              0,
+              109,
+              109,
+              0,
+              109,
+              109,
+              0,
+              109,
+              109,
+              0,
+              109,
+              109,
+              0,
+              109,
+              109,
+              0,
+              109,
+              109,
+              0,
+              109
+            ]
+          }
+        ]
+      },
+      {
+        "type": "map",
+        "version": "1.10",
+        "tiledversion": "1.10.2",
+        "orientation": "orthogonal",
+        "renderorder": "right-down",
+        "infinite": false,
+        "width": 9,
+        "height": 3,
+        "tilewidth": 32,
+        "tileheight": 32,
+        "tilesets": [
+          {
+            "firstgid": 1,
+            "name": "遗迹01",
+            "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+            "tilewidth": 32,
+            "tileheight": 32,
+            "columns": 12,
+            "tilecount": 108,
+            "imagewidth": 384,
+            "imageheight": 288
+          }
+        ],
+        "layers": [
+          {
+            "type": "tilelayer",
+            "id": 1,
+            "name": "input_地形",
+            "width": 9,
+            "height": 3,
+            "data": [
+              32,
+              0,
+              0,
+              0,
+              33,
+              0,
+              0,
+              0,
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "tilelayer",
+            "id": 2,
+            "name": "output_崖壁（自动）",
+            "width": 9,
+            "height": 3,
+            "data": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              44,
+              0,
+              0,
+              0,
+              45,
+              0,
+              0,
+              0,
+              46,
+              56,
+              0,
+              0,
+              0,
+              57,
+              0,
+              0,
+              0,
+              58
+            ]
+          }
+        ]
+      }
+    ],
+    "variantLabel": "崖壁高度",
+    "defaultVariant": "height-2",
+    "variants": [
+      {
+        "id": "height-1",
+        "label": "1格",
+        "maps": [
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 3,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              },
+              {
+                "firstgid": 109,
+                "name": "Automapping Rules",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 0,
+                "tilecount": 2,
+                "tiles": [
+                  {
+                    "id": 0,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "Empty"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 1,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "NonEmpty"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  109,
+                  0,
+                  110,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109
+                ]
+              }
+            ]
+          },
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 9,
+            "height": 2,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 9,
+                "height": 2,
+                "data": [
+                  32,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 9,
+                "height": 2,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  56,
+                  0,
+                  0,
+                  0,
+                  57,
+                  0,
+                  0,
+                  0,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "height-2",
+        "label": "2格",
+        "maps": [
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 3,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              },
+              {
+                "firstgid": 109,
+                "name": "Automapping Rules",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 0,
+                "tilecount": 2,
+                "tiles": [
+                  {
+                    "id": 0,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "Empty"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 1,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "NonEmpty"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  109,
+                  0,
+                  110,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109
+                ]
+              }
+            ]
+          },
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 9,
+            "height": 3,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 9,
+                "height": 3,
+                "data": [
+                  32,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 9,
+                "height": 3,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  56,
+                  0,
+                  0,
+                  0,
+                  57,
+                  0,
+                  0,
+                  0,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "height-3",
+        "label": "3格",
+        "maps": [
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 3,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              },
+              {
+                "firstgid": 109,
+                "name": "Automapping Rules",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 0,
+                "tilecount": 2,
+                "tiles": [
+                  {
+                    "id": 0,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "Empty"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 1,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "NonEmpty"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  109,
+                  0,
+                  110,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109
+                ]
+              }
+            ]
+          },
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 9,
+            "height": 4,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 9,
+                "height": 4,
+                "data": [
+                  32,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 9,
+                "height": 4,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  56,
+                  0,
+                  0,
+                  0,
+                  57,
+                  0,
+                  0,
+                  0,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "height-4",
+        "label": "4格",
+        "maps": [
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 3,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              },
+              {
+                "firstgid": 109,
+                "name": "Automapping Rules",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 0,
+                "tilecount": 2,
+                "tiles": [
+                  {
+                    "id": 0,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "Empty"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 1,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "NonEmpty"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  109,
+                  0,
+                  110,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109
+                ]
+              }
+            ]
+          },
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 9,
+            "height": 5,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 9,
+                "height": 5,
+                "data": [
+                  32,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 9,
+                "height": 5,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  56,
+                  0,
+                  0,
+                  0,
+                  57,
+                  0,
+                  0,
+                  0,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "height-5",
+        "label": "5格",
+        "maps": [
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 3,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              },
+              {
+                "firstgid": 109,
+                "name": "Automapping Rules",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 0,
+                "tilecount": 2,
+                "tiles": [
+                  {
+                    "id": 0,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "Empty"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 1,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "NonEmpty"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  109,
+                  0,
+                  110,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109
+                ]
+              }
+            ]
+          },
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 9,
+            "height": 6,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 9,
+                "height": 6,
+                "data": [
+                  32,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 9,
+                "height": 6,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  56,
+                  0,
+                  0,
+                  0,
+                  57,
+                  0,
+                  0,
+                  0,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "height-6",
+        "label": "6格",
+        "maps": [
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 3,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              },
+              {
+                "firstgid": 109,
+                "name": "Automapping Rules",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 0,
+                "tilecount": 2,
+                "tiles": [
+                  {
+                    "id": 0,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "Empty"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 1,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "NonEmpty"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  109,
+                  0,
+                  110,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109
+                ]
+              }
+            ]
+          },
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 9,
+            "height": 7,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 9,
+                "height": 7,
+                "data": [
+                  32,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 9,
+                "height": 7,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  56,
+                  0,
+                  0,
+                  0,
+                  57,
+                  0,
+                  0,
+                  0,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "height-7",
+        "label": "7格",
+        "maps": [
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 3,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              },
+              {
+                "firstgid": 109,
+                "name": "Automapping Rules",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 0,
+                "tilecount": 2,
+                "tiles": [
+                  {
+                    "id": 0,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "Empty"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 1,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "NonEmpty"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  109,
+                  0,
+                  110,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109
+                ]
+              }
+            ]
+          },
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 9,
+            "height": 8,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 9,
+                "height": 8,
+                "data": [
+                  32,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 9,
+                "height": 8,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  56,
+                  0,
+                  0,
+                  0,
+                  57,
+                  0,
+                  0,
+                  0,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "height-8",
+        "label": "8格",
+        "maps": [
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 3,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              },
+              {
+                "firstgid": 109,
+                "name": "Automapping Rules",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 0,
+                "tilecount": 2,
+                "tiles": [
+                  {
+                    "id": 0,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "Empty"
+                      }
+                    ]
+                  },
+                  {
+                    "id": 1,
+                    "properties": [
+                      {
+                        "name": "MatchType",
+                        "type": "string",
+                        "value": "NonEmpty"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  109,
+                  0,
+                  110,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 3,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109,
+                  109,
+                  0,
+                  109
+                ]
+              }
+            ]
+          },
+          {
+            "type": "map",
+            "version": "1.10",
+            "tiledversion": "1.10.2",
+            "orientation": "orthogonal",
+            "renderorder": "right-down",
+            "infinite": false,
+            "width": 9,
+            "height": 9,
+            "tilewidth": 32,
+            "tileheight": 32,
+            "tilesets": [
+              {
+                "firstgid": 1,
+                "name": "遗迹01",
+                "image": "2D资产/场景/图集/俯视/地表/遗迹01.png",
+                "tilewidth": 32,
+                "tileheight": 32,
+                "columns": 12,
+                "tilecount": 108,
+                "imagewidth": 384,
+                "imageheight": 288
+              }
+            ],
+            "layers": [
+              {
+                "type": "tilelayer",
+                "id": 1,
+                "name": "input_地形",
+                "width": 9,
+                "height": 9,
+                "data": [
+                  32,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "type": "tilelayer",
+                "id": 2,
+                "name": "output_崖壁（自动）",
+                "width": 9,
+                "height": 9,
+                "data": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  44,
+                  0,
+                  0,
+                  0,
+                  45,
+                  0,
+                  0,
+                  0,
+                  46,
+                  56,
+                  0,
+                  0,
+                  0,
+                  57,
+                  0,
+                  0,
+                  0,
+                  58
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
